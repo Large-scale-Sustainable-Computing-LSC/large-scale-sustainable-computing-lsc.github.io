@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}, home">
+      <span class="wordmark-mark" aria-hidden="true">{{ partial "mark.html" . }}</span>
+      <span class="wordmark-text">{{ site.Params.shortName }}</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {{ $current := . }}
+        {{ range site.Menus.main }}
+        <li><a href="{{ .URL }}"{{ if or ($current.IsMenuCurrent "main" .) ($current.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+        {{ end }}
+      </ul>
+    </nav>
+  </div>
+</header>

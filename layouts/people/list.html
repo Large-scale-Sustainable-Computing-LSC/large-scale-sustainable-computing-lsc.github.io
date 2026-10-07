@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{/* Groups are listed in this order; set `group:` in each person's front matter. */}}
+{{ $groups := slice "Lab lead" "Postdocs" "PhD students" "Research assistants" "MSc students" "Alumni" }}
+<div class="page wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  </header>
+  {{ $people := .Pages }}
+  {{ range $groups }}
+    {{ $members := where $people "Params.group" . }}
+    {{ if $members }}
+    <section class="people-group">
+      <h2>{{ . }}</h2>
+      <ul class="people{{ if eq . "Alumni" }} people-compact{{ end }}">
+        {{ range $members.ByWeight }}
+        <li class="person">
+          <a href="{{ .RelPermalink }}">
+            {{ partial "avatar.html" . }}
+            <span class="person-name">{{ .Title }}</span>
+          </a>
+          <span class="person-role">{{ .Params.role }}</span>
+          {{ with .Params.topic }}<span class="person-topic">{{ . }}</span>{{ end }}
+        </li>
+        {{ end }}
+      </ul>
+    </section>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

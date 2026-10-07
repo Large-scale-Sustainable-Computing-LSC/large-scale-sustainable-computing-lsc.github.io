@@ -1,0 +1,17 @@
+{{ define "main" }}
+<div class="page wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  </header>
+  <ul class="plain-list">
+    {{ range .Pages.ByWeight }}
+    <li>
+      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+      <p class="project-meta">{{ .Params.funder }}{{ with .Params.years }}, {{ . }}{{ end }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
+      <p>{{ .Summary | plainify }}</p>
+    </li>
+    {{ end }}
+  </ul>
+</div>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<article class="page wrap person-page">
+  <div class="person-side">
+    {{ partial "avatar.html" . }}
+  </div>
+  <div>
+    <header class="page-head">
+      <h1>{{ .Title }}</h1>
+      <p class="page-sub">{{ .Params.role }}</p>
+    </header>
+    <div class="prose">{{ .Content }}</div>
+    {{ with .Params.links }}
+    <ul class="person-links">
+      {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</article>
+{{ end }}

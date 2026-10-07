@@ -1,0 +1,15 @@
+# One entry per paper. Newest year is shown first on the Publications page.
+# Fields: title, authors (list), venue, year, and optional url, pdf, doi, code.
+# These are EXAMPLES. Replace them with real papers.
+
+- title: "Example paper on energy-efficient LLM inference"
+  authors: ["Example Student", "Shashikant Ilager"]
+  venue: "Example Conference"
+  year: 2026
+  doi: ""
+  code: ""
+
+- title: "Example paper on carbon-aware scheduling"
+  authors: ["Another Example", "Shashikant Ilager"]
+  venue: "Example Journal"
+  year: 2025

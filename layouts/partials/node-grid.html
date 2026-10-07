@@ -1,0 +1,22 @@
+{{/*
+  A cluster "heat map": each square is a node, shade is its load.
+  Values are generated deterministically so the picture is stable between builds.
+  The few red squares mark the nodes where most energy goes.
+*/}}
+{{ $cols := 16 }}
+{{ $rows := 11 }}
+{{ $hot := slice 37 38 54 121 140 }}
+<figure class="nodegrid" aria-label="Illustration: a cluster of computing nodes, shaded by load">
+  <div class="nodegrid-cells" style="--cols: {{ $cols }}">
+    {{ range $i := seq 0 (sub (mul $cols $rows) 1) }}
+      {{ $v := mod (add (mul (mul $i $i) 131) (mul $i 29)) 97 }}
+      {{ $lvl := 0 }}
+      {{ if gt $v 30 }}{{ $lvl = 1 }}{{ end }}
+      {{ if gt $v 58 }}{{ $lvl = 2 }}{{ end }}
+      {{ if gt $v 82 }}{{ $lvl = 3 }}{{ end }}
+      {{ if in $hot $i }}{{ $lvl = "hot" }}{{ end }}
+      <span class="n n-{{ $lvl }}" style="--i: {{ $i }}"></span>
+    {{ end }}
+  </div>
+  <figcaption>Each square is a node. Shade is load; red is where most of the energy goes.</figcaption>
+</figure>

@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="page wrap">
+  <header class="page-head">
+    {{ if eq .Section "news" }}<time class="page-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+  </header>
+  <div class="prose">{{ .Content }}</div>
+  {{ if and (eq .Section "research") .Params.projects }}
+  <aside class="related">
+    <h2>Related projects</h2>
+    <ul>
+      {{ range .Params.projects }}{{ with site.GetPage (printf "/projects/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+    </ul>
+  </aside>
+  {{ end }}
+</article>
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{/* Publications come from data/publications.yaml, newest year first. */}}
+<div class="page wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  </header>
+  {{ $pubs := site.Data.publications }}
+  {{ range (sort (uniq (apply $pubs "index" "." "year")) "value" "desc") }}
+    {{ $year := . }}
+    <section class="year-group">
+      <h2 class="year">{{ $year }}</h2>
+      <ul class="pubs">
+        {{ range where $pubs "year" $year }}{{ partial "pub.html" . }}{{ end }}
+      </ul>
+    </section>
+  {{ end }}
+</div>
+{{ end }}

@@ -1,0 +1,10 @@
+{{/* One publication entry from data/publications.yaml */}}
+<li class="pub">
+  <p class="pub-title">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ if .url }}</a>{{ end }}</p>
+  <p class="pub-authors">{{ delimit .authors ", " }}</p>
+  <p class="pub-venue"><em>{{ .venue }}</em>, {{ .year }}
+    {{ with .pdf }} <a class="pub-link" href="{{ . }}">PDF</a>{{ end }}
+    {{ with .doi }} <a class="pub-link" href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+    {{ with .code }} <a class="pub-link" href="{{ . }}">Code</a>{{ end }}
+  </p>
+</li>

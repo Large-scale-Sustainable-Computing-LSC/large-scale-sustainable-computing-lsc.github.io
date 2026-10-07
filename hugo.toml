@@ -1,0 +1,44 @@
+# Site settings. The GitHub Actions workflow overrides baseURL at build time,
+# so this only matters for local previews.
+baseURL = "https://example.org/"
+languageCode = "en"
+title = "Large Scale Computing Systems"
+enableRobotsTXT = true
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  shortName = "LSCS"
+  tagline = "We build and measure computing systems that do more work with less energy, from edge devices to AI data centres."
+  affiliation = "Informatics Institute, University of Amsterdam"
+  affiliationURL = "https://ivi.uva.nl/"
+  email = "lscs@example.org"          # TODO: replace with the lab's contact address
+  address = "Science Park, Amsterdam, the Netherlands"
+  github = ""                          # e.g. "https://github.com/lscs-uva"
+
+[markup.goldmark.renderer]
+  unsafe = true   # allows raw HTML inside Markdown pages
+
+[[menus.main]]
+  name = "Research"
+  pageRef = "/research"
+  weight = 10
+[[menus.main]]
+  name = "Projects"
+  pageRef = "/projects"
+  weight = 20
+[[menus.main]]
+  name = "People"
+  pageRef = "/people"
+  weight = 30
+[[menus.main]]
+  name = "Publications"
+  pageRef = "/publications"
+  weight = 40
+[[menus.main]]
+  name = "News"
+  pageRef = "/news"
+  weight = 50
+[[menus.main]]
+  name = "Join us"
+  pageRef = "/join"
+  weight = 60

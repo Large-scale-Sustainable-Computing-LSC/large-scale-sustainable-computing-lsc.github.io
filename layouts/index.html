@@ -1,0 +1,68 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-text">
+      <h1 class="hero-title">Large Scale<br>Computing<br>Systems</h1>
+      <p class="hero-lede">{{ site.Params.tagline }}</p>
+      <p class="hero-aff">A research lab at the <a href="{{ site.Params.affiliationURL }}">{{ site.Params.affiliation }}</a>.</p>
+    </div>
+    {{ partial "node-grid.html" . }}
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <h2 class="section-title">Research</h2>
+    <div>
+      {{ with .Content }}<div class="prose intro">{{ . }}</div>{{ end }}
+      <ul class="themes">
+        {{ range (where site.RegularPages "Section" "research").ByWeight }}
+        <li class="theme">
+          <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+          <p>{{ .Summary | plainify }}</p>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap two-col">
+    <h2 class="section-title">Projects</h2>
+    <ul class="project-list">
+      {{ range (where site.RegularPages "Section" "projects").ByWeight }}
+      <li>
+        <a href="{{ .RelPermalink }}"><span class="project-name">{{ .Title }}</span></a>
+        <span class="project-meta">{{ .Params.funder }}{{ with .Params.years }}, {{ . }}{{ end }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap two-col">
+    <h2 class="section-title">News</h2>
+    <ul class="news-list">
+      {{ range first 4 (where site.RegularPages "Section" "news") }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </li>
+      {{ end }}
+      <li class="more"><a href="{{ "news/" | relURL }}">All news</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section section-join">
+  <div class="wrap two-col">
+    <h2 class="section-title">Work with us</h2>
+    <div class="prose">
+      <p>We supervise BSc and MSc theses and regularly look for PhD candidates and postdocs. If our work overlaps with yours, get in touch.</p>
+      <p><a class="button" href="{{ "join/" | relURL }}">See open positions</a></p>
+    </div>
+  </div>
+</section>
+{{ end }}
