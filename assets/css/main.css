@@ -2,18 +2,19 @@
    Colours and fonts live in the :root tokens below; the logo files in brand/
    use the same palette (see brand/README.md). */
 :root {
-  --paper: #f7f7f2;        /* warm off-white page */
-  --paper-2: #eef2ea;      /* tinted band */
+  --paper: #ffffff;        /* white page */
+  --paper-2: #f4f5f4;      /* neutral grey band */
   --ink: #17211b;          /* near-black with a green cast */
   --ink-soft: #56635a;
-  --rule: #dce3d8;
+  --rule: #e3e6e3;
   --accent: #2e7d3e;       /* leaf green (logo, dark half) */
   --accent-2: #7cc47e;     /* leaf green (logo, light half) */
   --link: #276a35;
   --red: #bc0031;          /* UvA red: the one accent, used sparingly */
   --deep: #12291b;         /* dark band (Work with us) */
+  --initials-bg: #e6f1e4;  /* avatar when there is no photo */
 
-  --node-0: #e3eadf;       /* hero cluster: load levels */
+  --node-0: #eef1ee;       /* hero cluster: load levels */
   --node-1: #bcd9b9;
   --node-2: #7cc47e;
   --node-3: #2e7d3e;
@@ -37,6 +38,7 @@
     --link: #9ad99a;
     --red: #ef4a6a;
     --deep: #0a110d;
+    --initials-bg: #1c2e21;
     --node-0: #18241c;
     --node-1: #1f3a26;
     --node-2: #2f6b3a;
@@ -200,7 +202,7 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
 .person-topic { font-style: italic; margin-top: 2px; }
 .person-years { display: block; font-family: var(--mono); font-size: .75rem; color: var(--ink-soft); margin-top: 6px; }
 .avatar { display: block; width: 100%; max-width: 160px; aspect-ratio: 1; object-fit: cover; border-radius: 3px; background: var(--node-1); }
-.avatar-initials { display: grid; place-items: center; font-family: var(--sans); font-weight: 600; font-size: 2.4rem; color: var(--paper); background: var(--accent); }
+.avatar-initials { display: grid; place-items: center; font-family: var(--sans); font-weight: 600; font-size: 2.4rem; color: var(--accent); background: var(--initials-bg); }
 .people-compact .avatar { max-width: 72px; font-size: 1.2rem; }
 
 .person-page { display: grid; grid-template-columns: 200px 1fr; gap: 48px; }

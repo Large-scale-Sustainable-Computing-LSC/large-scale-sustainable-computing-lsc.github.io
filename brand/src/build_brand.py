@@ -32,7 +32,7 @@ C = {
     "red": "#bc0031",          # UvA red, used once: the output node
     "ink": "#17211b",
     "ink_soft": "#56635a",
-    "paper": "#f7f7f2",
+    "paper": "#ffffff",
     # on dark backgrounds
     "d_leaf_light": "#9ad99a",
     "d_leaf_dark": "#4ea65a",

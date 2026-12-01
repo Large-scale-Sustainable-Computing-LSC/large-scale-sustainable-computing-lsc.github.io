@@ -48,11 +48,12 @@ Prefer **SVG** wherever it is accepted (PowerPoint, Keynote, Google Slides, LaTe
 | UvA red: output node, one accent per page | `#BC0031` | `#EF4A6A` |
 | Ink (text) | `#17211B` | `#E8EDE7` |
 | Ink, secondary | `#56635A` | `#A7B3AA` |
-| Paper (background) | `#F7F7F2` | `#0F1712` |
-| Rules and borders | `#DCE3D8` | `#26342B` |
+| Paper (background) | `#FFFFFF` | `#0F1712` |
+| Band (light grey sections) | `#F4F5F4` | `#141E18` |
+| Rules and borders | `#E3E6E3` | `#26342B` |
 | Deep green band | `#12291B` | `#0A110D` |
 
-For charts in papers and slides, a matching sequence (light to dark) is `#E3EADF`, `#BCD9B9`, `#7CC47E`, `#2E7D3E`, with `#BC0031` to highlight the one series that matters.
+For charts in papers and slides, a matching sequence (light to dark) is `#EEF1EE`, `#BCD9B9`, `#7CC47E`, `#2E7D3E`, with `#BC0031` to highlight the one series that matters.
 
 ## Fonts
 

@@ -3,7 +3,7 @@
 <title>{{ if .IsHome }}{{ site.Params.shortName }}: {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Params.shortName }}{{ end }}</title>
 {{ $desc := .Description | default site.Params.tagline }}
 <meta name="description" content="{{ $desc }}">
-<meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1712" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Params.shortName }}: {{ site.Title }}{{ else }}{{ .Title }} · {{ site.Params.shortName }}{{ end }}">
 <meta property="og:description" content="{{ $desc }}">
