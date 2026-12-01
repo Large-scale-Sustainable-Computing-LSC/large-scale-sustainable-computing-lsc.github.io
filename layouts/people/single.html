@@ -6,13 +6,29 @@
   <div>
     <header class="page-head">
       <h1>{{ .Title }}</h1>
-      <p class="page-sub">{{ .Params.role }}</p>
+      <p class="page-sub">{{ .Params.role }}{{ with .Params.years }} · {{ . }}{{ end }}</p>
+      {{ with .Params.topic }}<p class="person-topic-big">{{ . }}</p>{{ end }}
     </header>
-    <div class="prose">{{ .Content }}</div>
     {{ with .Params.links }}
     <ul class="person-links">
       {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a></li>{{ end }}
     </ul>
+    {{ end }}
+    <div class="prose">{{ .Content }}</div>
+
+    {{/* Papers by this person, matched on their name and pubNames. Skipped for the lab lead, who is on every paper. */}}
+    {{ if ne .Params.group "Lab lead" }}
+      {{ $names := slice .Title | append (.Params.pubNames | default slice) }}
+      {{ $mine := slice }}
+      {{ range site.Data.publications }}{{ if intersect .authors $names }}{{ $mine = $mine | append . }}{{ end }}{{ end }}
+      {{ with $mine }}
+      <section class="related">
+        <h2>Publications</h2>
+        <ul class="pubs">{{ range . }}{{ partial "pub.html" (dict "p" .) }}{{ end }}</ul>
+      </section>
+      {{ end }}
+    {{ else }}
+      <p class="related"><a href="{{ "publications/" | relURL }}">All publications</a></p>
     {{ end }}
   </div>
 </article>

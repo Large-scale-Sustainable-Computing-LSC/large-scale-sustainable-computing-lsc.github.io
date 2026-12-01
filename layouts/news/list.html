@@ -4,11 +4,14 @@
   {{ range .Pages.GroupByDate "2006" }}
   <section class="year-group">
     <h2 class="year">{{ .Key }}</h2>
-    <ul class="news-list">
+    <ul class="news-feed">
       {{ range .Pages }}
-      <li>
+      <li id="{{ .File.ContentBaseName }}">
         <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan" }}</time>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <div>
+          <h3>{{ .Title }}</h3>
+          <div class="news-body">{{ .Content }}</div>
+        </div>
       </li>
       {{ end }}
     </ul>

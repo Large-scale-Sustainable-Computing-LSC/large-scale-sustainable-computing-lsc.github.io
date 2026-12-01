@@ -1,10 +1,19 @@
-{{/* One publication entry from data/publications.yaml */}}
-<li class="pub">
-  <p class="pub-title">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ if .url }}</a>{{ end }}</p>
-  <p class="pub-authors">{{ delimit .authors ", " }}</p>
-  <p class="pub-venue"><em>{{ .venue }}</em>, {{ .year }}
-    {{ with .pdf }} <a class="pub-link" href="{{ . }}">PDF</a>{{ end }}
-    {{ with .doi }} <a class="pub-link" href="https://doi.org/{{ . }}">DOI</a>{{ end }}
-    {{ with .code }} <a class="pub-link" href="{{ . }}">Code</a>{{ end }}
+{{/* One publication from data/publications.yaml. Call with: partial "pub.html" (dict "p" $pub) */}}
+{{ $p := .p }}
+{{ $members := partialCached "member-names.html" . "members" }}
+{{ $href := "" }}
+{{ with $p.url }}{{ $href = . }}{{ else }}{{ with $p.doi }}{{ $href = printf "https://doi.org/%s" . }}{{ else }}{{ with $p.pdf }}{{ $href = . }}{{ end }}{{ end }}{{ end }}
+{{ $types := dict "conference" "Conference" "journal" "Journal" "workshop" "Workshop" "chapter" "Book chapter" "preprint" "Preprint" }}
+<li class="pub" id="{{ $p.id }}">
+  <p class="pub-title">{{ with $href }}<a href="{{ . }}">{{ end }}{{ $p.title }}{{ if $href }}</a>{{ end }}</p>
+  <p class="pub-authors">{{ range $i, $a := $p.authors }}{{ if $i }}, {{ end }}{{ if in $members $a }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
+  <p class="pub-venue"><em>{{ $p.venue }}</em>, {{ $p.year }}</p>
+  <p class="pub-meta">
+    {{ with $p.type }}<span class="pub-type">{{ index $types . | default . }}</span>{{ end }}
+    {{ with $p.award }}<span class="pub-award">{{ . }}</span>{{ end }}
+    {{ with $p.pdf }}<a class="pub-link" href="{{ . }}">PDF</a>{{ end }}
+    {{ with $p.doi }}<a class="pub-link" href="https://doi.org/{{ . }}">DOI</a>{{ end }}
+    {{ with $p.url }}{{ if not (strings.Contains . "doi.org") }}<a class="pub-link" href="{{ . }}">{{ if strings.Contains . "arxiv.org" }}arXiv{{ else }}Paper{{ end }}</a>{{ end }}{{ end }}
+    {{ with $p.code }}<a class="pub-link" href="{{ . }}">Code</a>{{ end }}
   </p>
 </li>

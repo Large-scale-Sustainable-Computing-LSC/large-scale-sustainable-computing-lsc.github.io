@@ -1,4 +1,4 @@
-# Large Scale Computing Systems (LSCS) website
+# LSC Lab (Large-Scale Sustainable Computing) website
 
 The lab website, built with [Hugo](https://gohugo.io) and published with GitHub Pages. It uses no third-party theme: all layouts are in `layouts/` and all styles in `assets/css/main.css`.
 
@@ -15,8 +15,23 @@ The lab website, built with [Hugo](https://gohugo.io) and published with GitHub 
 3. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
 4. The workflow in `.github/workflows/hugo.yml` builds and deploys on every push to `main`. Watch it under the **Actions** tab. The site URL appears there when it finishes.
 
-### Custom domain (optional)
-Add a file `static/CNAME` containing the domain (e.g. `lscs.example.org`), set the same domain under **Settings → Pages**, and ask whoever manages the domain's DNS to add a CNAME record pointing to `<org>.github.io`.
+### Custom domain: lsclab.org
+The site is served at **https://lsclab.org**. `static/CNAME` already contains `lsclab.org`, so the setting survives every deploy.
+
+1. At the domain registrar, add these DNS records:
+   ```
+   A      @    185.199.108.153
+   A      @    185.199.109.153
+   A      @    185.199.110.153
+   A      @    185.199.111.153
+   AAAA   @    2606:50c0:8000::153
+   AAAA   @    2606:50c0:8001::153
+   AAAA   @    2606:50c0:8002::153
+   AAAA   @    2606:50c0:8003::153
+   CNAME  www  large-scale-sustainable-computing-lsc.github.io.
+   ```
+2. On GitHub, open the repo's **Settings → Pages**, enter `lsclab.org` as the custom domain, and tick **Enforce HTTPS** once the certificate is ready (this can take up to an hour).
+3. Under the org's **Settings → Pages → Verified domains**, verify `lsclab.org` so no one else can use it on GitHub.
 
 ## Preview locally
 
@@ -32,10 +47,13 @@ Open http://localhost:1313. The page reloads when you save a file.
 |---|---|
 | Lab name, tagline, email, address, menu | `hugo.toml` |
 | Home page intro text | `content/_index.md` |
-| Research themes | `content/research/*.md` (one file per theme, ordered by `weight`) |
-| Projects | `content/projects/*.md` |
-| People | `content/people/*.md`, photos in `static/images/people/` |
+| Research themes | `content/research/*.md` (one file per theme, ordered by `weight`; list key papers by id under `papers:`) |
+| Projects | `content/projects/*.md` (`status: "completed"` moves a project to the Completed list) |
+| People | `content/people/*.md`, photos in `static/images/people/` (square, about 640px) |
 | Publications | `data/publications.yaml` |
+| Software | `data/software.yaml` |
+| Courses | `data/teaching.yaml` |
+| Completed theses | `data/theses.yaml` |
 | News | `content/news/*.md` |
 | Join us, Contact | `content/join.md`, `content/contact.md` |
 | Colours and fonts | top of `assets/css/main.css` |
@@ -48,4 +66,6 @@ hugo new content news/2026-11-01-paper-accepted.md
 
 People are grouped by the `group` field: `Lab lead`, `Postdocs`, `PhD students`, `Research assistants`, `MSc students`, `Alumni`. Without a `photo`, initials are shown.
 
-Lines marked `TODO` and the example people, papers and news item are placeholders to replace.
+Lab members' names are shown in bold in publication lists, and each person's page lists their papers automatically. This works by matching author names against the person's `title`. If someone publishes under another spelling, add it to `pubNames`, e.g. `pubNames: ["Paul Joe Maliakel"]`.
+
+When a student graduates, change their `group` to `Alumni` and update `years`.

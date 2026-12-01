@@ -1,0 +1,11 @@
+---
+title: "Paul Daniëlse"
+role: "PhD candidate"
+group: "PhD students"
+topic: "Root cause analysis in large-scale microservice applications"
+years: "2024–present"
+weight: 20
+photo: ""
+links: []
+---
+Paul Daniëlse is a PhD candidate at the University of Amsterdam, co-supervised by Prof. Zhiming Zhao. He works on root cause analysis in large-scale, microservice-based applications, and on knowledge retrieval for agentic systems in the cloud.

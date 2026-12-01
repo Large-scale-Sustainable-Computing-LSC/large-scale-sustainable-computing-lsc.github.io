@@ -4,14 +4,34 @@
     <h1>{{ .Title }}</h1>
     {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
   </header>
-  <ul class="plain-list">
-    {{ range .Pages.ByWeight }}
-    <li>
-      <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-      <p class="project-meta">{{ .Params.funder }}{{ with .Params.years }}, {{ . }}{{ end }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
-      <p>{{ .Summary | plainify }}</p>
-    </li>
-    {{ end }}
-  </ul>
+  {{ $active := where .Pages "Params.status" "!=" "completed" }}
+  {{ $done := where .Pages "Params.status" "completed" }}
+  <section class="year-group">
+    <h2 class="year">Active</h2>
+    <ul class="plain-list plain-list-flush">
+      {{ range $active.ByWeight }}
+      <li>
+        <h3 class="item-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        {{ with .Params.fullName }}<p class="item-sub">{{ . }}</p>{{ end }}
+        <p class="project-meta">{{ .Params.funder }}{{ with .Params.years }} · {{ . }}{{ end }}{{ with .Params.budget }} · {{ . }}{{ end }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
+        <p>{{ .Summary | plainify | truncate 260 }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ with $done }}
+  <section class="year-group">
+    <h2 class="year">Completed</h2>
+    <ul class="plain-list plain-list-flush">
+      {{ range .ByWeight }}
+      <li>
+        <h3 class="item-title item-title-small">{{ .Title }}</h3>
+        <p class="project-meta">{{ .Params.funder }}{{ with .Params.years }} · {{ . }}{{ end }}{{ with .Params.budget }} · {{ . }}{{ end }}{{ with .Params.role }} · {{ . }}{{ end }}</p>
+        <p>{{ .Content | plainify }}</p>
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+  {{ end }}
 </div>
 {{ end }}

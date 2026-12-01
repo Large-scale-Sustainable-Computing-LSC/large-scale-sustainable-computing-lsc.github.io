@@ -1,10 +1,16 @@
 ---
 title: "FLUID-AI"
+fullName: "FAIR Liquidity Unifying Interoperable Data and AI"
+status: "active"
 funder: "EU Horizon Europe"
-years: ""
-role: "UvA partner"
+call: "HORIZON-INFRA-2025-01-EOSC-03"
+years: "2026–2029"
+budget: "€7.5M"
+role: "Principal investigator (UvA)"
+coordinator: "IFCA/CSIC (Spain)"
+partners: "INRIA, KTH, EGI, KIT, UPV, Euro-BioImaging, MARIS"
 weight: 30
 ---
-FLUID-AI is a Horizon Europe project in which the lab leads the University of Amsterdam's contribution.
+FLUID-AI extends the FAIR principles from data to AI through "data and model liquidity", positioning the European Open Science Cloud (EOSC) as an AI-ready research ecosystem. The project rests on three pillars: a community of practice and competence centre, semantic and technical interoperability of data and AI models, and an intuitive platform for researchers.
 
-<!-- TODO: add project summary, website and partners. -->
+At UvA we lead the state-of-the-art analysis and the architecture definition, and develop interoperability metrics for AI models together with the liquidity baseline and verification criteria.

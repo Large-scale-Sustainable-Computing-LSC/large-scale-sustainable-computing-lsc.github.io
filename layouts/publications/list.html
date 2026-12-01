@@ -1,17 +1,26 @@
 {{ define "main" }}
 {{/* Publications come from data/publications.yaml, newest year first. */}}
+{{ $pubs := site.Data.publications }}
 <div class="page wrap">
   <header class="page-head">
     <h1>{{ .Title }}</h1>
     {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+    <p class="page-stats">
+      {{ len $pubs }} publications:
+      {{ $parts := slice }}
+      {{ range slice (slice "journal" "journal articles") (slice "conference" "conference papers") (slice "workshop" "workshop papers") (slice "chapter" "book chapters") (slice "preprint" "preprints") }}
+        {{ $n := len (where $pubs "type" (index . 0)) }}
+        {{ if $n }}{{ $parts = $parts | append (printf "%d %s" $n (index . 1)) }}{{ end }}
+      {{ end }}
+      {{ delimit $parts ", " }}.
+    </p>
   </header>
-  {{ $pubs := site.Data.publications }}
   {{ range (sort (uniq (apply $pubs "index" "." "year")) "value" "desc") }}
     {{ $year := . }}
     <section class="year-group">
       <h2 class="year">{{ $year }}</h2>
       <ul class="pubs">
-        {{ range where $pubs "year" $year }}{{ partial "pub.html" . }}{{ end }}
+        {{ range where $pubs "year" $year }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
       </ul>
     </section>
   {{ end }}

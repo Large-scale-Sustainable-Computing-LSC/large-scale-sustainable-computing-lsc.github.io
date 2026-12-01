@@ -1,4 +1,4 @@
-/* LSCS site styles. Colours live in the :root tokens; change them here. */
+/* LSC Lab site styles. Colours live in the :root tokens; change them here. */
 :root {
   --paper: #f6f7f9;
   --paper-2: #eceff3;
@@ -163,7 +163,7 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
 .related { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--mist); max-width: 68ch; }
 .related h2 { font-size: 1.1rem; margin-bottom: 8px; }
 
-.year-group { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--mist); }
+.year-group { display: grid; grid-template-columns: 150px 1fr; gap: 24px; padding: 24px 0; border-top: 1px solid var(--mist); }
 .year { font-size: 1.6rem; font-stretch: 75%; color: var(--steel); }
 
 .pubs { list-style: none; margin: 0; padding: 0; max-width: 76ch; }
@@ -190,8 +190,56 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
 .person-page .avatar { max-width: 200px; }
 .person-links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-family: var(--sans); font-size: .98rem; }
 
+.person-years { display: block; font-family: var(--sans); font-size: .85rem; color: var(--ink-soft); margin-top: 4px; }
+.person-topic-big { font-style: italic; color: var(--ink-soft); margin: 6px 0 0; }
+.person-page .person-links { margin: 0 0 24px; }
+
+/* Publication details */
+.page-stats { font-family: var(--sans); font-size: .95rem; color: var(--ink-soft); margin: 14px 0 0; }
+.pub-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-top: 4px !important; font-family: var(--sans); font-size: .85rem; }
+.pub-meta .pub-link { margin-left: 0; }
+.pub-type { color: var(--steel); text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; font-weight: 600; }
+.pub-award { color: var(--red); font-family: var(--sans); font-weight: 700; font-size: .85rem; }
+.pub-authors strong { color: var(--ink); font-weight: 600; }
+.more { font-family: var(--sans); font-size: .95rem; margin: 8px 0 0; }
+
+/* Project facts */
+.facts { display: grid; grid-template-columns: 9em 1fr; gap: 6px 20px; margin: 0 0 36px; padding: 18px 0; border-top: 1px solid var(--mist); border-bottom: 1px solid var(--mist); max-width: 72ch; font-size: 1rem; }
+.facts dt { font-family: var(--sans); font-weight: 700; font-size: .9rem; color: var(--ink-soft); padding-top: .15em; }
+.facts dd { margin: 0; }
+.project-full { display: block; color: var(--ink-soft); font-size: .98rem; }
+.project-list .more { border-bottom: 0; }
+
+.inline-list { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; font-family: var(--sans); }
+
+/* Lists inside year-group rows */
+.plain-list-flush li:first-child { border-top: 0; padding-top: 0; }
+.item-title { font-size: 1.35rem; margin-bottom: 2px; }
+.item-title a { color: var(--ink); text-decoration: none; }
+.item-title a:hover { color: var(--red); }
+.item-title-small { font-size: 1.12rem; }
+.item-sub { color: var(--ink-soft); font-style: italic; margin: 0 0 4px !important; }
+
+.theses { list-style: none; margin: 20px 0 0; padding: 0; max-width: 76ch; }
+.theses li { padding: 12px 0; border-top: 1px solid var(--mist); }
+.theses p { margin: 0; }
+.thesis-title { font-weight: 600; }
+.thesis-meta { font-family: var(--sans); font-size: .9rem; color: var(--ink-soft); }
+.thesis-meta .pub-award { margin-left: 8px; }
+
+.software h2 { font-size: 1.25rem; }
+
+/* News feed */
+.news-feed { list-style: none; margin: 0; padding: 0; max-width: 76ch; }
+.news-feed li { display: grid; grid-template-columns: 4.5em 1fr; gap: 16px; padding: 0 0 22px; }
+.news-feed time { font-family: var(--sans); color: var(--ink-soft); font-size: .92rem; padding-top: .2em; }
+.news-feed h3 { font-size: 1.12rem; margin-bottom: 4px; }
+.news-body p { margin: 0; font-size: 1.02rem; }
+
 /* Footer */
 .site-footer { border-top: 1px solid var(--mist); padding: 40px 0 48px; font-family: var(--sans); font-size: .95rem; color: var(--ink-soft); }
+.footer-links { list-style: none; margin: 0; padding: 0; }
+.footer-links li { margin-bottom: 6px; }
 .footer-inner { display: grid; grid-template-columns: 1fr 1fr auto; gap: 24px; align-items: start; }
 .footer-inner p { margin: 0 0 6px; }
 .footer-name { color: var(--ink); font-weight: 700; }
@@ -205,6 +253,8 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
   .footer-inner { grid-template-columns: 1fr; }
   .person-page { grid-template-columns: 1fr; gap: 24px; }
   .year-group { grid-template-columns: 1fr; gap: 8px; }
+  .facts { grid-template-columns: 1fr; gap: 0; }
+  .facts dd { margin-bottom: 10px; }
 }
 @media (max-width: 480px) {
   .news-list li { grid-template-columns: 1fr; gap: 0; }

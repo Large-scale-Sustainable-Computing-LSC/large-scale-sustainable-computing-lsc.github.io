@@ -2,9 +2,9 @@
 <section class="hero">
   <div class="wrap hero-inner">
     <div class="hero-text">
-      <h1 class="hero-title">Large Scale<br>Computing<br>Systems</h1>
+      <h1 class="hero-title">Large-Scale<br>Sustainable<br>Computing</h1>
       <p class="hero-lede">{{ site.Params.tagline }}</p>
-      <p class="hero-aff">A research lab at the <a href="{{ site.Params.affiliationURL }}">{{ site.Params.affiliation }}</a>.</p>
+      <p class="hero-aff">A research lab in the <a href="{{ site.Params.groupURL }}">{{ site.Params.group }}</a> group at the <a href="{{ site.Params.affiliationURL }}">{{ site.Params.affiliation }}</a>.</p>
     </div>
     {{ partial "node-grid.html" . }}
   </div>
@@ -19,7 +19,7 @@
         {{ range (where site.RegularPages "Section" "research").ByWeight }}
         <li class="theme">
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-          <p>{{ .Summary | plainify }}</p>
+          <p>{{ .Summary | plainify | truncate 190 }}</p>
         </li>
         {{ end }}
       </ul>
@@ -31,24 +31,40 @@
   <div class="wrap two-col">
     <h2 class="section-title">Projects</h2>
     <ul class="project-list">
-      {{ range (where site.RegularPages "Section" "projects").ByWeight }}
+      {{ range (where (where site.RegularPages "Section" "projects") "Params.status" "!=" "completed").ByWeight }}
       <li>
-        <a href="{{ .RelPermalink }}"><span class="project-name">{{ .Title }}</span></a>
-        <span class="project-meta">{{ .Params.funder }}{{ with .Params.years }}, {{ . }}{{ end }}</span>
+        <div>
+          <a href="{{ .RelPermalink }}"><span class="project-name">{{ .Title }}</span></a>
+          {{ with .Params.fullName }}<span class="project-full">{{ . }}</span>{{ end }}
+        </div>
+        <span class="project-meta">{{ .Params.funder }}{{ with .Params.years }}, {{ . }}{{ end }}{{ with .Params.role }}<br>{{ . }}{{ end }}</span>
       </li>
       {{ end }}
+      <li class="more"><a href="{{ "projects/" | relURL }}">All projects</a></li>
     </ul>
   </div>
 </section>
 
 <section class="section">
   <div class="wrap two-col">
+    <h2 class="section-title">Recent papers</h2>
+    <div>
+      <ul class="pubs">
+        {{ range first 5 site.Data.publications }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
+      </ul>
+      <p class="more"><a href="{{ "publications/" | relURL }}">All publications</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-tint">
+  <div class="wrap two-col">
     <h2 class="section-title">News</h2>
     <ul class="news-list">
-      {{ range first 4 (where site.RegularPages "Section" "news") }}
+      {{ range first 5 (where site.RegularPages "Section" "news") }}
       <li>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
-        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+        <a href="{{ "news/" | relURL }}#{{ .File.ContentBaseName }}">{{ .Title }}</a>
       </li>
       {{ end }}
       <li class="more"><a href="{{ "news/" | relURL }}">All news</a></li>
@@ -60,8 +76,8 @@
   <div class="wrap two-col">
     <h2 class="section-title">Work with us</h2>
     <div class="prose">
-      <p>We supervise BSc and MSc theses and regularly look for PhD candidates and postdocs. If our work overlaps with yours, get in touch.</p>
-      <p><a class="button" href="{{ "join/" | relURL }}">See open positions</a></p>
+      <p>We supervise MSc theses at the University of Amsterdam and Vrije Universiteit Amsterdam, hire student research assistants on our projects, and welcome visiting researchers. PhD and postdoc vacancies are announced here.</p>
+      <p><a class="button" href="{{ "join/" | relURL }}">Join us</a></p>
     </div>
   </div>
 </section>

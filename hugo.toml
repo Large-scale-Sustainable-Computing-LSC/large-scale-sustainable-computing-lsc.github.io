@@ -1,19 +1,22 @@
 # Site settings. The GitHub Actions workflow overrides baseURL at build time,
 # so this only matters for local previews.
-baseURL = "https://example.org/"
+baseURL = "https://lsclab.org/"
 languageCode = "en"
-title = "Large Scale Computing Systems"
+title = "Large-Scale Sustainable Computing"
 enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  shortName = "LSCS"
+  shortName = "LSC Lab"
   tagline = "We build and measure computing systems that do more work with less energy, from edge devices to AI data centres."
   affiliation = "Informatics Institute, University of Amsterdam"
   affiliationURL = "https://ivi.uva.nl/"
-  email = "lscs@example.org"          # TODO: replace with the lab's contact address
-  address = "Science Park, Amsterdam, the Netherlands"
-  github = ""                          # e.g. "https://github.com/lscs-uva"
+  email = "s.s.ilager@uva.nl"         # switch to a lab address (e.g. info@lsclab.org) once mail is set up
+  address = "Lab42, Science Park 900, 1098 XH Amsterdam"
+  group = "Multiscale Networked Systems"
+  groupURL = "https://mns-research.nl/"
+  scholar = "https://scholar.google.com/citations?user=qBnfuW4AAAAJ&hl=en"
+  github = "https://github.com/Large-scale-Sustainable-Computing-LSC"
 
 [markup.goldmark.renderer]
   unsafe = true   # allows raw HTML inside Markdown pages
@@ -35,10 +38,18 @@ disableKinds = ["taxonomy", "term"]
   pageRef = "/publications"
   weight = 40
 [[menus.main]]
+  name = "Software"
+  pageRef = "/software"
+  weight = 50
+[[menus.main]]
+  name = "Teaching"
+  pageRef = "/teaching"
+  weight = 60
+[[menus.main]]
   name = "News"
   pageRef = "/news"
-  weight = 50
+  weight = 70
 [[menus.main]]
   name = "Join us"
   pageRef = "/join"
-  weight = 60
+  weight = 80

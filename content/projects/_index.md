@@ -1,4 +1,4 @@
 ---
 title: "Projects"
 ---
-Funded projects the lab leads or contributes to.
+Funded projects that the lab coordinates or contributes to.

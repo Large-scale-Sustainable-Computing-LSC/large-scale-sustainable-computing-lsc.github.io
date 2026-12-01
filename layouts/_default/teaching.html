@@ -1,0 +1,43 @@
+{{ define "main" }}
+<div class="page wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  </header>
+
+  <section class="year-group">
+    <h2 class="year">Courses</h2>
+    <ul class="plain-list plain-list-flush">
+      {{ range site.Data.teaching }}
+      <li>
+        <h3 class="item-title item-title-small">{{ with .url }}<a href="{{ . }}">{{ end }}{{ .course }}{{ if .url }}</a>{{ end }}</h3>
+        <p class="project-meta">{{ .institution }} · {{ .level }} · {{ .years }} · {{ .role }}</p>
+        {{ with .note }}<p>{{ . }}</p>{{ end }}
+      </li>
+      {{ end }}
+    </ul>
+  </section>
+
+  <section class="year-group" id="theses">
+    <h2 class="year">Theses</h2>
+    <div>
+      <div class="prose">
+        <p>We supervise MSc theses for students at the University of Amsterdam and Vrije Universiteit Amsterdam. See <a href="{{ "join/" | relURL }}">Join us</a> for how to apply. Below are theses supervised by lab members, including earlier ones at TU Wien and the University of Melbourne.</p>
+      </div>
+      <ul class="theses">
+        {{ range site.Data.theses }}
+        <li>
+          <p class="thesis-title">{{ .title }}</p>
+          <p class="thesis-meta">
+            {{ .student }} · {{ .institution }} · {{ .year }}
+            {{ if .outcome }} · {{ if .url }}<a href="{{ .url }}">{{ .outcome }}</a>{{ else }}{{ .outcome }}{{ end }}{{ end }}
+            {{ with .award }}<span class="pub-award">{{ . }}</span>{{ end }}
+          </p>
+        </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+</div>
+{{ end }}

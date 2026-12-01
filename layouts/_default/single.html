@@ -3,16 +3,52 @@
   <header class="page-head">
     {{ if eq .Section "news" }}<time class="page-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>{{ end }}
     <h1>{{ .Title }}</h1>
+    {{ with .Params.fullName }}<p class="page-sub">{{ . }}</p>{{ end }}
     {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
   </header>
+
+  {{ if eq .Section "projects" }}
+  <dl class="facts">
+    {{ with .Params.funder }}<dt>Funder</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.call }}<dt>Call</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.years }}<dt>Duration</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.budget }}<dt>Budget</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.role }}<dt>Our role</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.coordinator }}<dt>Coordinator</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.partners }}<dt>Partners</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.website }}<dt>Website</dt><dd><a href="{{ . }}">{{ strings.TrimSuffix "/" (strings.TrimPrefix "https://" .) }}</a></dd>{{ end }}
+  </dl>
+  {{ end }}
+
   <div class="prose">{{ .Content }}</div>
-  {{ if and (eq .Section "research") .Params.projects }}
+
+  {{ with .Params.papers }}
+  <section class="related">
+    <h2>Selected publications</h2>
+    <ul class="pubs">
+      {{ range . }}{{ $id := . }}{{ range where site.Data.publications "id" $id }}{{ partial "pub.html" (dict "p" .) }}{{ end }}{{ end }}
+    </ul>
+  </section>
+  {{ end }}
+
+  {{ if eq .Section "research" }}{{ with .Params.projects }}
   <aside class="related">
     <h2>Related projects</h2>
-    <ul>
-      {{ range .Params.projects }}{{ with site.GetPage (printf "/projects/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
+    <ul class="inline-list">
+      {{ range . }}{{ with site.GetPage (printf "/projects/%s" .) }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}{{ end }}
     </ul>
   </aside>
+  {{ end }}{{ end }}
+
+  {{ if eq .Section "projects" }}
+  {{ $here := .File.ContentBaseName }}
+  {{ $themes := where (where site.RegularPages "Section" "research") "Params.projects" "intersect" (slice $here) }}
+  {{ with $themes }}
+  <aside class="related">
+    <h2>Research themes</h2>
+    <ul class="inline-list">{{ range .ByWeight }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  </aside>
+  {{ end }}
   {{ end }}
 </article>
 {{ end }}

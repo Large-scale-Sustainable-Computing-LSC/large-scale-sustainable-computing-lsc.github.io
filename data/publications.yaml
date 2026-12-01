@@ -1,15 +1,368 @@
-# One entry per paper. Newest year is shown first on the Publications page.
-# Fields: title, authors (list), venue, year, and optional url, pdf, doi, code.
-# These are EXAMPLES. Replace them with real papers.
+# Lab publications, rendered on the Publications page grouped by year (newest first).
+#
+# Fields
+#   id       short unique key; research pages list papers by id under `papers:`
+#   type     conference | journal | workshop | chapter | preprint
+#   title, authors (list, in order), venue, year
+#   optional: url (paper page), pdf, doi (without https://doi.org/), code, award
+#
+# Authors who are lab members are highlighted automatically when their name
+# matches a People page title or one of its `pubNames`.
 
-- title: "Example paper on energy-efficient LLM inference"
-  authors: ["Example Student", "Shashikant Ilager"]
-  venue: "Example Conference"
+# ---------------------------------------------------------------- 2026
+- id: arkv-ccgrid26
+  type: conference
+  title: "ARKV: Adaptive and Resource-Efficient KV Cache Management under Limited Memory Budget for Long-Context Inference in LLMs"
+  authors: ["Jianlong Lei", "Shashikant Ilager"]
+  venue: "26th IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)"
   year: 2026
-  doi: ""
-  code: ""
+  url: "https://arxiv.org/abs/2603.08727"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/ARKV_CCGRID_2026.pdf"
+  code: "https://github.com/Large-scale-Sustainable-Computing-LSC/ARKV"
 
-- title: "Example paper on carbon-aware scheduling"
-  authors: ["Another Example", "Shashikant Ilager"]
-  venue: "Example Journal"
+- id: llm-characterisation-ccgrid26
+  type: conference
+  title: "Characterizing LLM Inference Energy-Performance Tradeoffs across Workloads and GPU Scaling"
+  authors: ["Paul Joe Maliakel", "Shashikant Ilager", "Ivona Brandic"]
+  venue: "26th IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)"
+  year: 2026
+  url: "https://arxiv.org/abs/2501.08219"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/LLM_charecterization_ccgrid_2026.pdf"
+  award: "Best Student Paper Award nominee"
+
+- id: greenserv-2026
+  type: preprint
+  title: "GreenServ: Energy-Efficient Context-Aware Dynamic Routing for Multi-Model LLM Inference"
+  authors: ["Thomas Ziller", "Shashikant Ilager", "Alessandro Tundo", "Ezio Bartocci", "Leonardo Mariani", "Ivona Brandic"]
+  venue: "arXiv preprint arXiv:2601.17551"
+  year: 2026
+  url: "https://arxiv.org/abs/2601.17551"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/greenserv_2026.pdf"
+  code: "https://github.com/TZData1/llm-inference-router"
+
+- id: ecokube-tdis26
+  type: workshop
+  title: "EcoKube: Simulating Carbon-Aware Scheduling Policies in Heterogeneous Edge–Cloud Environments"
+  authors: ["Gonçalo Ferreira", "Shashikant Ilager"]
+  venue: "4th International Workshop on Testing Distributed Internet of Things Systems (TDIS), co-located with EuroSys"
+  year: 2026
+  doi: "10.1145/3802513.3803486"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/ecokube_tdis_eurosys26.pdf"
+  code: "https://github.com/g-uva/EcoKube/tree/tdis-26"
+
+- id: incident-reports-icpe26
+  type: conference
+  title: "Leveraging LLMs for Structured Information Extraction and Analysis from Cloud Incident Reports"
+  authors: ["Xiaoyu Chu", "Shashikant Ilager", "Yuheng Zang", "Sacheendra Talluri", "Alexandru Iosup"]
+  venue: "Companion of the 17th ACM/SPEC International Conference on Performance Engineering (ICPE)"
+  year: 2026
+
+- id: demon-taas26
+  type: journal
+  title: "A Decentralized and Self-Adaptive Approach for Monitoring Volatile Edge Environments"
+  authors: ["Shashikant Ilager", "Jakob Fahringer", "Alessandro Tundo", "Ivona Brandić"]
+  venue: "ACM Transactions on Autonomous and Adaptive Systems (TAAS), 21(2)"
+  year: 2026
+  doi: "10.1145/3736726"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/demon_taas_2025.pdf"
+  code: "https://github.com/hpc-tuwien/DEMon"
+
+# ---------------------------------------------------------------- 2025
+- id: green-code-ccgrid25
+  type: conference
+  title: "GREEN-CODE: Learning to Optimize Energy Efficiency in LLM-based Code Generation"
+  authors: ["Shashikant Ilager", "Lukas Florian Briem", "Ivona Brandic"]
+  venue: "25th IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid)"
   year: 2025
+  url: "https://arxiv.org/abs/2501.11006"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/greencode_ccgrid_25.pdf"
+  code: "https://github.com/Large-scale-Sustainable-Computing-LSC/green-code"
+
+- id: aging-aware-eenergy25
+  type: conference
+  title: "Aging-Aware CPU Core Management for Embodied Carbon Amortization in Cloud LLM Inference"
+  authors: ["Tharindu B. Hewage", "Shashikant Ilager", "Maria Rodriguez Read", "Rajkumar Buyya"]
+  venue: "16th ACM International Conference on Future and Sustainable Energy Systems (e-Energy)"
+  year: 2025
+  url: "https://arxiv.org/abs/2501.15829"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/aging_aware_eenergy_25.pdf"
+  code: "https://github.com/tharindu-b-hewage/splitwise-sim-cpu-carbon"
+
+- id: serverless-offloading-intel4ec25
+  type: workshop
+  title: "Investigating Efficient Edge Offloading Architectures for Serverless Systems"
+  authors: ["Paul Daniëlse", "Han Liang Tai", "Shashikant Ilager", "Zhiming Zhao"]
+  venue: "Intel4EC Workshop, co-located with IEEE IPDPS"
+  year: 2025
+
+- id: agentic-ijckg25
+  type: conference
+  title: "Towards Knowledge Retrieval for Agentic Systems in Cloud: Learning, Analysis and Control"
+  authors: ["Paul Daniëlse", "Shashikant Ilager", "Zhiming Zhao"]
+  venue: "International Joint Conference on Knowledge Graphs (IJCKG), pp. 453–460"
+  year: 2025
+
+- id: carbon-aware-tc25
+  type: journal
+  title: "A Framework for Carbon-Aware Real-Time Workload Management in Clouds Using Renewables-Driven Cores"
+  authors: ["Tharindu B. Hewage", "Shashikant Ilager", "Maria A. Rodriguez", "Rajkumar Buyya"]
+  venue: "IEEE Transactions on Computers (TC), 74(8), pp. 2757–2771"
+  year: 2025
+  doi: "10.1109/TC.2025.3571495"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/carbon_aware_toc_25.pdf"
+
+- id: fresco-tsc25
+  type: journal
+  title: "FRESCO: Fast and Reliable Edge Offloading With Reputation-Based Hybrid Smart Contracts"
+  authors: ["Josip Zilic", "Vincenzo De Maio", "Shashikant Ilager", "Ivona Brandic"]
+  venue: "IEEE Transactions on Services Computing (TSC), 18(6), pp. 3810–3823"
+  year: 2025
+  doi: "10.1109/TSC.2025.3609833"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/fresco_tsc_2025.pdf"
+  code: "https://github.com/jzilic1991/hybrid-edge-blockchain"
+
+# ---------------------------------------------------------------- 2024
+- id: dynasplit-2024
+  type: preprint
+  title: "DynaSplit: A Hardware-Software Co-Design Framework for Energy-Aware Inference on Edge"
+  authors: ["Daniel May", "Alessandro Tundo", "Shashikant Ilager", "Ivona Brandic"]
+  venue: "arXiv preprint arXiv:2410.23881"
+  year: 2024
+  doi: "10.48550/arXiv.2410.23881"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/dynasplit_25.pdf"
+
+- id: abba-vsm-icsoc24
+  type: conference
+  title: "ABBA-VSM: Time Series Classification Using Symbolic Representation on the Edge"
+  authors: ["Meerzhan Kanatbekova", "Shashikant Ilager", "Ivona Brandic"]
+  venue: "International Conference on Service-Oriented Computing (ICSOC), Tunis, pp. 38–53"
+  year: 2024
+  pdf: "https://shashikantilager.com/assets/pdf/publications/abbavsm_icsoc24.pdf"
+
+- id: hpc-workloads-icpads24
+  type: conference
+  title: "Generic and ML Workloads in an HPC Datacenter: Node Energy, Job Failures, and Node-Job Analysis"
+  authors: ["Xiaoyu Chu", "Daniel Hofstätter", "Shashikant Ilager", "Sacheendra Talluri", "Duncan Kampert", "Damian Podareanu", "Dmitry Duplyakin", "Ivona Brandic", "Alexandru Iosup"]
+  venue: "30th IEEE International Conference on Parallel and Distributed Systems (ICPADS)"
+  year: 2024
+  url: "https://arxiv.org/abs/2409.08949"
+
+- id: fligan-edgesys24
+  type: workshop
+  title: "FLIGAN: Enhancing Federated Learning with Incomplete Data using GAN"
+  authors: ["Paul Joe Maliakel", "Shashikant Ilager", "Ivona Brandic"]
+  venue: "7th ACM International Workshop on Edge Systems, Analytics and Networking (EdgeSys), co-located with EuroSys"
+  year: 2024
+  url: "https://arxiv.org/abs/2403.16930"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/fligan_edgesys_24.pdf"
+
+- id: proteus-flexscience24
+  type: workshop
+  title: "Proteus: Towards Intent-Driven Automated Resource Management Framework for Edge Sensor Nodes"
+  authors: ["Shashikant Ilager", "Daniel Balouek", "Sidi Mohammed Kaddour", "Ivona Brandic"]
+  venue: "FlexScience Workshop, co-located with HPDC, Pisa"
+  year: 2024
+
+- id: sustainable-cloud-spe24
+  type: journal
+  title: "Energy-efficiency and Sustainability in New Generation Cloud Computing: A Vision and Directions for Integrated Management of Data Centre Resources and Workloads"
+  authors: ["Rajkumar Buyya", "Shashikant Ilager", "Patricia Arroba"]
+  venue: "Software: Practice and Experience (SPE)"
+  year: 2024
+  doi: "10.1002/spe.3305"
+
+- id: cloudsim-express-spe24
+  type: journal
+  title: "CloudSim Express: A Novel Framework for Rapid Low Code Simulation of Cloud Computing Environments"
+  authors: ["Tharindu B. Hewage", "Shashikant Ilager", "Maria A. Rodriguez", "Rajkumar Buyya"]
+  venue: "Software: Practice and Experience (SPE)"
+  year: 2024
+  doi: "10.1002/spe.3348"
+
+- id: icontinuum-cloud24
+  type: conference
+  title: "iContinuum: An Emulation Toolkit for Intent-based Computing across the Edge-to-Cloud Continuum"
+  authors: ["Nima Akbari", "Adel N. Toosi", "John Grundy", "Hourieh Khalajzadeh", "Mohammad Sadegh Aslanpour", "Shashikant Ilager"]
+  venue: "IEEE International Conference on Cloud Computing (CLOUD)"
+  year: 2024
+  url: "https://ieeexplore.ieee.org/document/10636356"
+
+- id: ml-thermal-taxonomy-fedcsis24
+  type: conference
+  title: "Machine Learning in Energy and Thermal-Aware Resource Management of Cloud Data Centers: A Taxonomy and Future Directions"
+  authors: ["Shashikant Ilager", "Rajkumar Buyya"]
+  venue: "19th Conference on Computer Science and Intelligence Systems (FedCSIS)"
+  year: 2024
+
+# ---------------------------------------------------------------- 2023
+- id: dc-analysis-ucc23
+  type: conference
+  title: "A Data-driven Analysis of a Cloud Data Center: Statistical Characterization of Workload, Energy and Temperature"
+  authors: ["Shashikant Ilager", "Adel N. Toosi", "Mayank Raj Jha", "Ivona Brandic", "Rajkumar Buyya"]
+  venue: "16th IEEE/ACM International Conference on Utility and Cloud Computing (UCC), Messina"
+  year: 2023
+  doi: "10.1145/3603166.3632137"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/UCC_23_data_center_analysis.pdf"
+  code: "https://github.com/shashikantilager/data-center-characterization"
+  award: "Best Paper Award"
+
+- id: self-adaptive-ase23
+  type: conference
+  title: "An Energy-Aware Approach to Design Self-Adaptive AI-based Applications on the Edge"
+  authors: ["Alessandro Tundo", "Marco Mobilio", "Shashikant Ilager", "Ivona Brandic", "Ezio Bartocci", "Leonardo Mariani"]
+  venue: "38th IEEE/ACM International Conference on Automated Software Engineering (ASE), Luxembourg"
+  year: 2023
+  doi: "10.1109/ASE56229.2023.00039"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/selfadaptive_ASE_23.pdf"
+  code: "https://gitlab.com/sustainable-continuum-monitoring/self-adaptive-moop"
+
+- id: symed-europar23
+  type: conference
+  title: "SymED: Adaptive and Online Symbolic Representation of Data on the Edge"
+  authors: ["Daniel Hofstätter", "Shashikant Ilager", "Ivan Lujic", "Ivona Brandic"]
+  venue: "29th International European Conference on Parallel and Distributed Computing (Euro-Par), Limassol"
+  year: 2023
+  url: "https://link.springer.com/chapter/10.1007/978-3-031-39698-4_28"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/europar_symed_23.pdf"
+  code: "https://github.com/hpc-tuwien/symed"
+  award: "Young Researcher Award"
+
+- id: demots-cloud23
+  type: conference
+  title: "DEMOTS: A Decentralized Task Scheduling Algorithm for Micro-Clouds with Dynamic Power-Budgets"
+  authors: ["Tharindu B. Hewage", "Shashikant Ilager", "Maria A. Rodriguez", "Patricia Arroba", "Rajkumar Buyya"]
+  venue: "IEEE International Conference on Cloud Computing (CLOUD), pp. 418–427"
+  year: 2023
+  doi: "10.1109/CLOUD60044.2023.00057"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/DEMOTS_cloud_23.pdf"
+
+- id: data-centric-edge-ai-edge23
+  type: conference
+  title: "Data-Centric Edge-AI: A Symbolic Representation Use Case"
+  authors: ["Shashikant Ilager", "Vincenzo De Maio", "Ivan Lujic", "Ivona Brandic"]
+  venue: "IEEE International Conference on Edge Computing and Communications (EDGE), pp. 301–308"
+  year: 2023
+  doi: "10.1109/EDGE60047.2023.00052"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/datacentricedge_iedge_23.pdf"
+
+# ---------------------------------------------------------------- 2022
+- id: a3c-scheduling-tmc22
+  type: journal
+  title: "Dynamic Scheduling for Stochastic Edge-Cloud Computing Environments Using A3C Learning and Residual Recurrent Neural Networks"
+  authors: ["Shreshth Tuli", "Shashikant Ilager", "Kotagiri Ramamohanarao", "Rajkumar Buyya"]
+  venue: "IEEE Transactions on Mobile Computing (TMC), 21(3), pp. 940–954"
+  year: 2022
+  doi: "10.1109/TMC.2020.3017079"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/rlscheduling_tmc_22.pdf"
+  code: "https://github.com/Cloudslab/DLSF"
+
+- id: workload-forecast-fgcs22
+  type: journal
+  title: "Workload Forecasting and Energy State Estimation in Cloud Data Centres: ML-Centric Approach"
+  authors: ["Tahseen Khan", "Wenhong Tian", "Shashikant Ilager", "Rajkumar Buyya"]
+  venue: "Future Generation Computer Systems (FGCS), 128, pp. 320–332"
+  year: 2022
+  doi: "10.1016/j.future.2021.10.019"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/workloadforecast_fgcs_22.pdf"
+
+- id: ml-resource-review-jnca22
+  type: journal
+  title: "Machine Learning (ML)-Centric Resource Management in Cloud Computing: A Review and Future Directions"
+  authors: ["Tahseen Khan", "Wenhong Tian", "Guangyao Zhou", "Shashikant Ilager", "Mingming Gong", "Rajkumar Buyya"]
+  venue: "Journal of Network and Computer Applications (JNCA), 204, 103405"
+  year: 2022
+  doi: "10.1016/j.jnca.2022.103405"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/mlcentricreview_jnca_22.pdf"
+
+- id: coscal-tnsm22
+  type: journal
+  title: "CoScal: Multifaceted Scaling of Microservices With Reinforcement Learning"
+  authors: ["Minxian Xu", "Chenghao Song", "Shashikant Ilager", "Sukhpal Singh Gill", "Juanjuan Zhao", "Kejiang Ye", "Chengzhong Xu"]
+  venue: "IEEE Transactions on Network and Service Management (TNSM), 19(4), pp. 3995–4009"
+  year: 2022
+  doi: "10.1109/TNSM.2022.3210211"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/coscal_tnsm_22.pdf"
+
+- id: demon-ucc22
+  type: conference
+  title: "DEMon: Decentralized Monitoring for Highly Volatile Edge Environments"
+  authors: ["Shashikant Ilager", "Jakob Fahringer", "Samuel Carlos de Lima Dias", "Ivona Brandic"]
+  venue: "15th IEEE/ACM International Conference on Utility and Cloud Computing (UCC), pp. 145–150"
+  year: 2022
+  doi: "10.1109/UCC56403.2022.00026"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/demon_ucc_22.pdf"
+  code: "https://github.com/hpc-tuwien/DEMon"
+
+# ---------------------------------------------------------------- 2021
+- id: thermal-prediction-tpds21
+  type: journal
+  title: "Thermal Prediction for Efficient Energy Management of Clouds Using Machine Learning"
+  authors: ["Shashikant Ilager", "Kotagiri Ramamohanarao", "Rajkumar Buyya"]
+  venue: "IEEE Transactions on Parallel and Distributed Systems (TPDS), 32(5), pp. 1044–1056"
+  year: 2021
+  doi: "10.1109/TPDS.2020.3040800"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/thermalprediction_tpds_21.pdf"
+
+# ---------------------------------------------------------------- 2020
+- id: gpu-dvfs-ccgrid20
+  type: conference
+  title: "A Data-Driven Frequency Scaling Approach for Deadline-Aware Energy Efficient Scheduling on Graphics Processing Units (GPUs)"
+  authors: ["Shashikant Ilager", "Rajeev Muralidhar", "Kotagiri Ramamohanarao", "Rajkumar Buyya"]
+  venue: "20th IEEE/ACM International Symposium on Cluster, Cloud and Internet Computing (CCGrid), pp. 579–588"
+  year: 2020
+  url: "https://ieeexplore.ieee.org/document/9139707"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/DDVFS_ccgrid_20.pdf"
+  code: "https://github.com/shashikantilager/gpu-ddvfs"
+  award: "Best Paper Award"
+
+- id: ai-centric-cloudsummit20
+  type: conference
+  title: "Artificial Intelligence (AI)-Centric Management of Resources in Modern Distributed Computing Systems"
+  authors: ["Shashikant Ilager", "Rajeev Muralidhar", "Rajkumar Buyya"]
+  venue: "IEEE Cloud Summit, pp. 1–10"
+  year: 2020
+  doi: "10.1109/IEEECloudSummit48914.2020.00007"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/AICentric_cloudsummit_21.pdf"
+
+- id: mec-chapter-2020
+  type: chapter
+  title: "Green-aware Mobile Edge Computing for IoT: Challenges, Solutions and Future Directions"
+  authors: ["Minxian Xu", "Chengxi Gao", "Shashikant Ilager", "Huaming Wu", "Chengzhong Xu", "Rajkumar Buyya"]
+  venue: "Mobile Edge Computing (MEC), Springer"
+  year: 2020
+
+# ---------------------------------------------------------------- 2019
+- id: etas-ccpe19
+  type: journal
+  title: "ETAS: Energy and Thermal-Aware Dynamic Virtual Machine Consolidation in Cloud Data Center with Proactive Hotspot Mitigation"
+  authors: ["Shashikant Ilager", "Kotagiri Ramamohanarao", "Rajkumar Buyya"]
+  venue: "Concurrency and Computation: Practice and Experience (CCPE), 31(17)"
+  year: 2019
+  doi: "10.1002/cpe.5221"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/ETAS-ccpe_19.pdf"
+
+- id: gpu-paas-chapter-2019
+  type: chapter
+  title: "GPU PaaS Computation Model in Aneka Cloud Computing Environments"
+  authors: ["Shashikant Ilager", "Rajeev Wankar", "Raghavendra Kune", "Rajkumar Buyya"]
+  venue: "Smart Data: State-of-the-Art Perspectives in Computing and Applications, Chapman & Hall/CRC"
+  year: 2019
+
+# ---------------------------------------------------------------- 2022 (chapter)
+- id: cloud-iot-chapter-2022
+  type: chapter
+  title: "Cloud Computing and Internet of Things: Recent Trends and Directions"
+  authors: ["Mohammad Goudarzi", "Shashikant Ilager", "Rajkumar Buyya"]
+  venue: "New Frontiers in Cloud Computing and Internet of Things, Springer, pp. 3–29"
+  year: 2022
+
+# ---------------------------------------------------------------- 2017
+- id: mr-fmnn-icdcn17
+  type: conference
+  title: "Scalable MapReduce-based Fuzzy Min-Max Neural Network for Pattern Classification"
+  authors: ["Shashikant Ilager", "P. S. V. S. Sai Prasad"]
+  venue: "18th International Conference on Distributed Computing and Networking (ICDCN), Hyderabad"
+  year: 2017
+  doi: "10.1145/3007748.3007776"
+  pdf: "https://shashikantilager.com/assets/pdf/publications/scalablefmnn_icdcn_17.pdf"
+  code: "https://github.com/shashikantilager/MRFMNN"

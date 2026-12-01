@@ -1,0 +1,7 @@
+{{/* Returns every name lab members publish under: People page titles plus their `pubNames`. */}}
+{{ $names := slice }}
+{{ range where site.RegularPages "Section" "people" }}
+  {{ $names = $names | append .Title }}
+  {{ with .Params.pubNames }}{{ $names = $names | append . }}{{ end }}
+{{ end }}
+{{ return $names }}

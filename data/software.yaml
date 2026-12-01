@@ -1,0 +1,55 @@
+# Open-source software and artefacts from the lab and its members.
+# Fields: name, description, repo, optional: paper (publication id from publications.yaml)
+
+- name: "ARKV"
+  description: "Adaptive, memory-budgeted KV cache management for long-context LLM inference."
+  repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/ARKV"
+  paper: arkv-ccgrid26
+- name: "GREEN-CODE"
+  description: "Learned early-exit policies that cut the energy of LLM-based code generation."
+  repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/green-code"
+  paper: green-code-ccgrid25
+- name: "EcoKube"
+  description: "Simulator for carbon-aware Kubernetes scheduling policies across heterogeneous edge and cloud."
+  repo: "https://github.com/g-uva/EcoKube/tree/tdis-26"
+  paper: ecokube-tdis26
+- name: "GreenServ"
+  description: "Context-aware router that picks the most energy-efficient model for each LLM query."
+  repo: "https://github.com/TZData1/llm-inference-router"
+  paper: greenserv-2026
+- name: "Aging-aware CPU core management"
+  description: "Simulator extension for amortising embodied carbon of CPUs in cloud LLM inference."
+  repo: "https://github.com/tharindu-b-hewage/splitwise-sim-cpu-carbon"
+  paper: aging-aware-eenergy25
+- name: "DEMon"
+  description: "Decentralised, self-adaptive monitoring for volatile edge environments."
+  repo: "https://github.com/hpc-tuwien/DEMon"
+  paper: demon-taas26
+- name: "FRESCO"
+  description: "Reliable edge offloading with reputation-based hybrid smart contracts."
+  repo: "https://github.com/jzilic1991/hybrid-edge-blockchain"
+  paper: fresco-tsc25
+- name: "Data centre characterisation"
+  description: "Analysis code for workload, energy and temperature traces from a production cloud data centre."
+  repo: "https://github.com/shashikantilager/data-center-characterization"
+  paper: dc-analysis-ucc23
+- name: "Self-adaptive edge AI (MOOP)"
+  description: "Energy-aware, self-adaptive configuration of AI applications on edge devices."
+  repo: "https://gitlab.com/sustainable-continuum-monitoring/self-adaptive-moop"
+  paper: self-adaptive-ase23
+- name: "SymED"
+  description: "Adaptive, online symbolic representation of sensor data on the edge."
+  repo: "https://github.com/hpc-tuwien/symed"
+  paper: symed-europar23
+- name: "DLSF"
+  description: "Deep reinforcement learning scheduler (A3C with residual recurrent networks) for edge-cloud."
+  repo: "https://github.com/Cloudslab/DLSF"
+  paper: a3c-scheduling-tmc22
+- name: "GPU DDVFS"
+  description: "Data-driven GPU frequency scaling for deadline-aware, energy-efficient scheduling."
+  repo: "https://github.com/shashikantilager/gpu-ddvfs"
+  paper: gpu-dvfs-ccgrid20
+- name: "MR-FMNN"
+  description: "Scalable MapReduce-based fuzzy min-max neural network for pattern classification."
+  repo: "https://github.com/shashikantilager/MRFMNN"
+  paper: mr-fmnn-icdcn17

@@ -1,14 +1,22 @@
 ---
 title: "Join us"
-subtitle: "PhD, postdoc and student positions"
+subtitle: "PhD, postdoc, thesis and visiting positions"
 ---
 ## Open positions
 
-There are no open positions right now. Funded vacancies are posted on the [University of Amsterdam vacancies page](https://werkenbij.uva.nl/en/vacancies) and announced here.
+There are no open PhD or postdoc positions right now. Funded vacancies are posted on the [University of Amsterdam vacancies page](https://werkenbij.uva.nl/en/vacancies) and announced in our [news](../news/).
 
-## Theses
+If you are interested in a future position, email Shashikant Ilager with your CV and a short note on how your interests connect to our [research](../research/).
 
-We supervise BSc and MSc theses in Informatics, Computer Science and Security and Network Engineering. Good topics usually sit close to our [research](../research/) themes. Email us with a short description of what interests you and your relevant courses.
+## MSc theses
+
+If you are an MSc student at the University of Amsterdam or Vrije Universiteit Amsterdam and you are excited about systems research, we would like to hear from you. Good topics sit close to our research themes: energy-efficient LLM serving, carbon-aware scheduling, edge–cloud systems and energy measurement. See [past theses](../teaching/#theses) for examples; several have led to papers at venues such as CCGrid, Euro-Par and UCC.
+
+To apply, email a short description of what interests you, your relevant courses and your expected start date.
+
+## Research assistants
+
+We sometimes hire student research assistants to work on our funded projects. These positions are announced here and in UvA channels.
 
 ## Visiting researchers
 

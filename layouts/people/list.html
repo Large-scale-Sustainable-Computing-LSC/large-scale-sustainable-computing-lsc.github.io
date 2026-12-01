@@ -21,6 +21,7 @@
           </a>
           <span class="person-role">{{ .Params.role }}</span>
           {{ with .Params.topic }}<span class="person-topic">{{ . }}</span>{{ end }}
+          {{ with .Params.years }}<span class="person-years">{{ . }}</span>{{ end }}
         </li>
         {{ end }}
       </ul>
