@@ -10,7 +10,7 @@ If you are interested in a future position, email Shashikant Ilager with your CV
 
 ## MSc theses
 
-If you are an MSc student at the University of Amsterdam or Vrije Universiteit Amsterdam and you are excited about systems research, we would like to hear from you. Good topics sit close to our research themes: energy-efficient LLM serving, carbon-aware scheduling, edge–cloud systems and energy measurement. See [past theses](../teaching/#theses) for examples; several have led to papers at venues such as CCGrid, Euro-Par and UCC.
+If you are an MSc student at the University of Amsterdam or Vrije Universiteit Amsterdam and you are excited about systems research, we would like to hear from you. Good topics sit close to our research themes: energy-efficient LLM serving, carbon-aware scheduling, edge–cloud systems and energy measurement. See the [completed theses](#completed-theses) below; several have led to papers at venues such as CCGrid, Euro-Par and UCC.
 
 To apply, email a short description of what interests you, your relevant courses and your expected start date.
 
@@ -21,3 +21,9 @@ We sometimes hire student research assistants to work on our funded projects. Th
 ## Visiting researchers
 
 We welcome visiting PhD students and researchers with their own funding. Get in touch to discuss a visit.
+
+## Completed theses
+
+Theses supervised by lab members, including earlier ones at TU Wien and the University of Melbourne.
+
+{{< theses >}}

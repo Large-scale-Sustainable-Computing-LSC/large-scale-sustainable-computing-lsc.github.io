@@ -187,6 +187,7 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
 .pub-authors, .pub-venue { color: var(--ink-soft); font-size: 1rem; }
 .pub-authors strong { color: var(--ink); font-weight: 600; }
 .pub-link { font-family: var(--mono); font-size: .78rem; }
+.pubs + .pubs { margin-top: 0; }
 
 /* People */
 .people-group { padding: 24px 0 8px; border-top: 1px solid var(--rule); }
@@ -274,3 +275,20 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
   .people { grid-template-columns: repeat(2, 1fr); }
   .wordmark-full { display: none; }
 }
+
+/* Publication links and BibTeX */
+.pub-cat { font-family: var(--mono); font-weight: 400; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); margin: 4px 0 14px; }
+.pub-cat:not(:first-child) { margin-top: 30px; }
+.pub-links { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; margin-top: 6px; font-family: var(--mono); font-size: .78rem; }
+.pub-bib summary { cursor: pointer; color: var(--link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; list-style: none; }
+.pub-bib summary::-webkit-details-marker { display: none; }
+.pub-bib summary:hover { color: var(--red); }
+.pub-bib[open] { flex-basis: 100%; }
+.pub-bib pre { margin: 8px 0 0; padding: 12px 14px; background: var(--paper-2); border: 1px solid var(--rule); border-radius: 3px; overflow-x: auto; font-size: .78rem; line-height: 1.5; color: var(--ink); white-space: pre; }
+
+/* Gallery */
+.gallery { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 3px; background: var(--paper-2); }
+.gallery a:hover img { outline: 2px solid var(--accent); outline-offset: 2px; }
+.gallery-caption { font-family: var(--sans); font-size: .9rem; color: var(--ink-soft); margin: 8px 0 0; line-height: 1.4; }
+.empty-note { color: var(--ink-soft); font-style: italic; }

@@ -1,0 +1,26 @@
+{{/* Returns a BibTeX entry (string) for one publication from data/publications.yaml. */}}
+{{ $p := . }}
+{{ $types := dict "journal" "article" "conference" "inproceedings" "workshop" "inproceedings" "chapter" "incollection" "preprint" "misc" }}
+{{ $t := index $types $p.type | default "misc" }}
+{{ $venueKey := "booktitle" }}
+{{ if eq $t "article" }}{{ $venueKey = "journal" }}{{ else if eq $t "misc" }}{{ $venueKey = "howpublished" }}{{ end }}
+
+{{/* Cite key: first author's surname + year + first title word, e.g. lei2026arkv */}}
+{{ $surname := index (last 1 (split (index $p.authors 0) " ")) 0 }}
+{{ $word := "" }}
+{{ range split $p.title " " }}{{ if and (not $word) (not (in (slice "a" "an" "the") (lower .))) }}{{ $word = . }}{{ end }}{{ end }}
+{{ $raw := lower (printf "%s|%s" $surname $word) }}
+{{ range slice (slice "ä" "a") (slice "á" "a") (slice "à" "a") (slice "ç" "c") (slice "ć" "c") (slice "č" "c") (slice "é" "e") (slice "è" "e") (slice "ë" "e") (slice "í" "i") (slice "ï" "i") (slice "ñ" "n") (slice "ó" "o") (slice "ö" "o") (slice "ø" "o") (slice "š" "s") (slice "ú" "u") (slice "ü" "u") (slice "ž" "z") }}
+  {{ $raw = replace $raw (index . 0) (index . 1) }}
+{{ end }}
+{{ $parts := split $raw "|" }}
+{{ $key := printf "%s%v%s" (replaceRE "[^a-z0-9]" "" (index $parts 0)) $p.year (replaceRE "[^a-z0-9]" "" (index $parts 1)) }}
+
+{{ $lines := slice
+  (printf "  title        = {{%s}}" $p.title)
+  (printf "  author       = {%s}" (delimit $p.authors " and "))
+  (printf "  %-12s = {%s}" $venueKey $p.venue)
+  (printf "  year         = {%v}" $p.year) }}
+{{ with $p.doi }}{{ $lines = $lines | append (printf "  doi          = {%s}" .) }}{{ end }}
+{{ with $p.url }}{{ $lines = $lines | append (printf "  url          = {%s}" .) }}{{ end }}
+{{ return printf "@%s{%s,\n%s\n}" $t $key (delimit $lines ",\n") }}

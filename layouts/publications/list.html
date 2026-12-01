@@ -1,27 +1,34 @@
 {{ define "main" }}
-{{/* Publications come from data/publications.yaml, newest year first. */}}
+{{/* Publications come from data/publications.yaml: grouped by year (newest first), then by category. */}}
 {{ $pubs := site.Data.publications }}
+{{ $cats := slice
+  (slice "journal" "Journal articles")
+  (slice "conference" "Conference papers")
+  (slice "workshop" "Workshop papers")
+  (slice "chapter" "Book chapters")
+  (slice "preprint" "Preprints") }}
 <div class="page wrap">
   <header class="page-head">
     <h1>{{ .Title }}</h1>
     {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
-    <p class="page-stats">
-      {{ len $pubs }} publications:
-      {{ $parts := slice }}
-      {{ range slice (slice "journal" "journal articles") (slice "conference" "conference papers") (slice "workshop" "workshop papers") (slice "chapter" "book chapters") (slice "preprint" "preprints") }}
-        {{ $n := len (where $pubs "type" (index . 0)) }}
-        {{ if $n }}{{ $parts = $parts | append (printf "%d %s" $n (index . 1)) }}{{ end }}
-      {{ end }}
-      {{ delimit $parts ", " }}.
-    </p>
+    {{ with .OutputFormats.Get "bibtex" }}<p class="page-stats"><a href="{{ .RelPermalink }}" download>Download all as BibTeX</a></p>{{ end }}
   </header>
   {{ range (sort (uniq (apply $pubs "index" "." "year")) "value" "desc") }}
     {{ $year := . }}
+    {{ $inYear := where $pubs "year" $year }}
     <section class="year-group">
       <h2 class="year">{{ $year }}</h2>
-      <ul class="pubs">
-        {{ range where $pubs "year" $year }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
-      </ul>
+      <div>
+        {{ range $cats }}
+          {{ $c := . }}
+          {{ with where $inYear "type" (index $c 0) }}
+          <h3 class="pub-cat">{{ index $c 1 }}</h3>
+          <ul class="pubs">
+            {{ range . }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
+          </ul>
+          {{ end }}
+        {{ end }}
+      </div>
     </section>
   {{ end }}
 </div>

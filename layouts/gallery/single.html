@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{/* Photos are listed in front matter (`photos:`) and stored next to index.md. */}}
+<div class="page wrap">
+  <header class="page-head">
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.subtitle }}<p class="page-sub">{{ . }}</p>{{ end }}
+    {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
+  </header>
+
+  {{ $page := . }}
+
+  {{ if not .Params.photos }}
+    <p class="empty-note">Photos from lab events, visits and conferences will appear here soon.</p>
+  {{ else }}
+    {{ $years := slice }}
+    {{ range .Params.photos }}{{ $y := substr (string .date) 0 4 }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+    {{ range $years }}
+      {{ $year := . }}
+      <section class="year-group">
+        <h2 class="year">{{ $year }}</h2>
+        <ul class="gallery">
+          {{ range $page.Params.photos }}
+            {{ if eq (substr (string .date) 0 4) $year }}
+              {{ $p := . }}
+              {{ with $page.Resources.Get .file }}
+                {{ $thumb := .Fill "640x480 Smart q78 webp" }}
+                {{ $full := .Fit "1800x1800 q82" }}
+                <li>
+                  <a href="{{ $full.RelPermalink }}"><img src="{{ $thumb.RelPermalink }}" width="{{ $thumb.Width }}" height="{{ $thumb.Height }}" alt="{{ $p.caption }}" loading="lazy"></a>
+                  {{ with $p.caption }}<p class="gallery-caption">{{ . }}</p>{{ end }}
+                </li>
+              {{ else }}
+                {{ warnf "Gallery: %q is listed in content/gallery/index.md but the file is missing" .file }}
+              {{ end }}
+            {{ end }}
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

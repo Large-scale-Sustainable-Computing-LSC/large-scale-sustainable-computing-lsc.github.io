@@ -1,0 +1,13 @@
+{{/* Completed theses from data/theses.yaml. Use in Markdown as {{< theses >}} */}}
+<ul class="theses">
+  {{ range site.Data.theses }}
+  <li>
+    <p class="thesis-title">{{ .title }}</p>
+    <p class="thesis-meta">
+      {{ .student }} · {{ .institution }} · {{ .year }}
+      {{ if .outcome }} · {{ if .url }}<a href="{{ .url }}">{{ .outcome }}</a>{{ else }}{{ .outcome }}{{ end }}{{ end }}
+      {{ with .award }}<span class="pub-award">{{ . }}</span>{{ end }}
+    </p>
+  </li>
+  {{ end }}
+</ul>

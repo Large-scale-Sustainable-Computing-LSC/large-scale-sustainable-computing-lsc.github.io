@@ -1,0 +1,5 @@
+{{- /* All publications as one BibTeX file: /publications/lsc-lab-publications.bib */ -}}
+% LSC Lab publications, generated from data/publications.yaml
+{{ range site.Data.publications }}
+{{ partial "bibtex.html" . }}
+{{ end }}

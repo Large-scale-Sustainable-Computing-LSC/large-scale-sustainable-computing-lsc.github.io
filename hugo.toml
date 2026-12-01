@@ -18,6 +18,15 @@ disableKinds = ["taxonomy", "term"]
   scholar = "https://scholar.google.com/citations?user=qBnfuW4AAAAJ&hl=en"
   github = "https://github.com/Large-scale-Sustainable-Computing-LSC"
 
+[mediaTypes."text/x-bibtex"]
+  suffixes = ["bib"]
+
+[outputFormats.bibtex]
+  mediaType = "text/x-bibtex"
+  baseName = "lsc-lab-publications"
+  isPlainText = true
+  notAlternative = true
+
 [markup.goldmark.renderer]
   unsafe = true   # allows raw HTML inside Markdown pages
 
@@ -42,8 +51,8 @@ disableKinds = ["taxonomy", "term"]
   pageRef = "/software"
   weight = 50
 [[menus.main]]
-  name = "Teaching"
-  pageRef = "/teaching"
+  name = "Gallery"
+  pageRef = "/gallery"
   weight = 60
 [[menus.main]]
   name = "News"
