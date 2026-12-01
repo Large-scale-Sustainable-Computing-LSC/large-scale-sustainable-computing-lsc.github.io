@@ -56,7 +56,8 @@ Open http://localhost:1313. The page reloads when you save a file.
 | Completed theses | `data/theses.yaml` |
 | News | `content/news/*.md` |
 | Join us, Contact | `content/join.md`, `content/contact.md` |
-| Colours and fonts | top of `assets/css/main.css` |
+| Colours and fonts | top of `assets/css/main.css` (keep in sync with `brand/README.md`) |
+| Logo files for slides, posters, documents | `brand/` (see `brand/README.md`) |
 
 Add new pages from templates:
 ```bash

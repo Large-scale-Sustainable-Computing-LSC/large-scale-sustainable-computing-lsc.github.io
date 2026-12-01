@@ -1,8 +1,11 @@
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Title }}, home">
-      <span class="wordmark-mark" aria-hidden="true">{{ partial "mark.html" . }}</span>
-      <span class="wordmark-text">{{ site.Params.shortName }}</span>
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}" aria-label="{{ site.Params.shortName }}: {{ site.Title }}, home">
+      <span class="wordmark-mark">{{ partial "mark.html" . }}</span>
+      <span class="wordmark-text">
+        <span class="wordmark-name">{{ site.Params.shortName }}</span>
+        <span class="wordmark-full">{{ site.Title }}</span>
+      </span>
     </a>
     <nav aria-label="Main">
       <ul class="nav">
