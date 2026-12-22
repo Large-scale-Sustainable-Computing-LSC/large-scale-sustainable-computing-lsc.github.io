@@ -1,6 +1,7 @@
 ---
 title: "Paul J. Maliakel"
-role: "PhD candidate, TU Wien (co-supervised)"
+role: "PhD candidate, TU Wien"
+cosupervisor: "Prof. Ivona Brandic"
 group: "PhD students"
 topic: "Resource-efficient LLM serving at scale"
 years: "2024–present"

@@ -1,5 +1,8 @@
 # Completed MSc theses and student projects supervised by lab members.
-# Newest first. Fields: student, title, institution, year, optional: outcome (text), url, award.
+# Entries with institution "UvA" are also listed by name on the People page, under
+# "Master and bachelor student alumni".
+# Newest first. Fields: student, title, institution, year, optional: outcome (text), url, award,
+# more (list of further outcome/url pairs, if a thesis led to several papers).
 
 - student: "Jianlong Lei"
   title: "Resource-Efficient KV Cache Management under Limited Memory Budget for Long-Context Inference in LLMs"
@@ -25,6 +28,8 @@
   title: "On the Feasibility of LLM Model Sharding in Edge-Cloud"
   institution: "UvA"
   year: "2025"
+  outcome: "PerCom 2027"
+  url: "https://arxiv.org/abs/2610.08268"
 - student: "Thomas Ziller"
   title: "Cost-aware Dynamic Router for LLMs"
   institution: "TU Wien"
@@ -86,6 +91,9 @@
   year: "2022"
   outcome: "UCC 2022"
   url: "https://doi.org/10.1109/UCC56403.2022.00026"
+  more:
+    - outcome: "ACM TAAS 2026"
+      url: "https://doi.org/10.1145/3736726"
 - student: "Tahseen Khan"
   title: "Workload Forecasting in Cloud"
   institution: "University of Melbourne"

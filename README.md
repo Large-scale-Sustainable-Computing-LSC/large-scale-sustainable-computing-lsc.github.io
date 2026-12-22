@@ -45,14 +45,14 @@ Open http://localhost:1313. The page reloads when you save a file.
 
 | What | Where |
 |---|---|
-| Lab name, tagline, email, address, menu | `hugo.toml` |
+| Lab name, tagline, address, menu | `hugo.toml` |
 | Home page intro text | `content/_index.md` |
 | Research themes | `content/research/*.md` (one file per theme, ordered by `weight`; list key papers by id under `papers:`) |
 | Projects | `content/projects/*.md` (`status: "completed"` moves a project to the Completed list) |
 | People | `content/people/*.md`, photos in `static/images/people/` (square, about 640px) |
 | Publications | `data/publications.yaml` |
 | Software | `data/software.yaml` |
-| Completed theses (shown on Join us) | `data/theses.yaml` |
+| Completed theses (shown on Join us; UvA students are also listed as alumni on People) | `data/theses.yaml` |
 | Photo gallery | `content/gallery/` (see below) |
 | News | `content/news/*.md` |
 | Join us, Contact | `content/join.md`, `content/contact.md` |
@@ -65,9 +65,9 @@ hugo new content people/jane-doe.md
 hugo new content news/2026-11-01-paper-accepted.md
 ```
 
-People are grouped by the `group` field: `Lab lead`, `Postdocs`, `PhD students`, `Research assistants`, `MSc students`, `Alumni`. Without a `photo`, initials are shown.
+People are grouped by the `group` field: `Lab lead`, `Postdocs`, `PhD students`, `Research assistants`, `MSc students`, `Alumni`. Without a `photo`, initials are shown. For a co-supervised student, set `cosupervisor`, e.g. `cosupervisor: "Prof. Jane Doe"`.
 
-Lab members' names are shown in bold in publication lists, and each person's page lists their papers automatically. This works by matching author names against the person's `title`. If someone publishes under another spelling, add it to `pubNames`, e.g. `pubNames: ["Paul Joe Maliakel"]`.
+Each person's page lists their papers automatically. This works by matching author names against the person's `title`. If someone publishes under another spelling, add it to `pubNames`, e.g. `pubNames: ["Paul Joe Maliakel"]`.
 
 ### Adding photos to the gallery
 
@@ -83,6 +83,6 @@ Lab members' names are shown in bold in publication lists, and each person's pag
 
 ### Publications and BibTeX
 
-Each paper's BibTeX entry is generated from `data/publications.yaml`, and the whole list can be downloaded from the Publications page as one `.bib` file. Cite keys follow the pattern `surname` + `year` + first title word (e.g. `lei2026arkv`).
+Each paper's BibTeX entry is generated from `data/publications.yaml`, and the whole list is also built as one `.bib` file at `/publications/lsc-lab-publications.bib` (not linked from the page). Cite keys follow the pattern `surname` + `year` + first title word (e.g. `lei2026arkv`).
 
 When a student graduates, change their `group` to `Alumni` and update `years`.

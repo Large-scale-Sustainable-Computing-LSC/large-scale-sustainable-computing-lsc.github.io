@@ -1,6 +1,7 @@
 ---
 title: "Gonçalo Ferreira"
 role: "PhD candidate"
+cosupervisor: "Prof. Zhiming Zhao"
 group: "PhD students"
 topic: "Hardware–software co-design for energy-efficient and sustainable AI systems"
 years: "2026–present"

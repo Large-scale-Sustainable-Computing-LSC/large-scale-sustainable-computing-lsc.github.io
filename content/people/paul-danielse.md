@@ -1,6 +1,7 @@
 ---
 title: "Paul Daniëlse"
 role: "PhD candidate"
+cosupervisor: "Prof. Zhiming Zhao"
 group: "PhD students"
 topic: "Root cause analysis in large-scale microservice applications"
 years: "2024–present"

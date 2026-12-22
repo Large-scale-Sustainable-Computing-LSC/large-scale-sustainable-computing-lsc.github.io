@@ -1,14 +1,15 @@
 # Open-source software and artefacts from the lab and its members.
 # Fields: name, description, repo, optional: paper (publication id from publications.yaml)
+# Listed in file order: keep the newest paper first.
 
+- name: "DySCo"
+  description: "Dynamic sharding of LLM inference between edge devices and the cloud, with depth-synchronised batching."
+  repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/dysco-artifact"
+  paper: dysco-percom27
 - name: "ARKV"
   description: "Adaptive, memory-budgeted KV cache management for long-context LLM inference."
   repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/ARKV"
   paper: arkv-ccgrid26
-- name: "GREEN-CODE"
-  description: "Learned early-exit policies that cut the energy of LLM-based code generation."
-  repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/green-code"
-  paper: green-code-ccgrid25
 - name: "EcoKube"
   description: "Simulator for carbon-aware Kubernetes scheduling policies across heterogeneous edge and cloud."
   repo: "https://github.com/g-uva/EcoKube/tree/tdis-26"
@@ -17,14 +18,18 @@
   description: "Context-aware router that picks the most energy-efficient model for each LLM query."
   repo: "https://github.com/TZData1/llm-inference-router"
   paper: greenserv-2026
-- name: "Aging-aware CPU core management"
-  description: "Simulator extension for amortising embodied carbon of CPUs in cloud LLM inference."
-  repo: "https://github.com/tharindu-b-hewage/splitwise-sim-cpu-carbon"
-  paper: aging-aware-eenergy25
 - name: "DEMon"
   description: "Decentralised, self-adaptive monitoring for volatile edge environments."
   repo: "https://github.com/hpc-tuwien/DEMon"
   paper: demon-taas26
+- name: "GREEN-CODE"
+  description: "Learned early-exit policies that cut the energy of LLM-based code generation."
+  repo: "https://github.com/Large-scale-Sustainable-Computing-LSC/green-code"
+  paper: green-code-ccgrid25
+- name: "Aging-aware CPU core management"
+  description: "Simulator extension for amortising embodied carbon of CPUs in cloud LLM inference."
+  repo: "https://github.com/tharindu-b-hewage/splitwise-sim-cpu-carbon"
+  paper: aging-aware-eenergy25
 - name: "FRESCO"
   description: "Reliable edge offloading with reputation-based hybrid smart contracts."
   repo: "https://github.com/jzilic1991/hybrid-edge-blockchain"

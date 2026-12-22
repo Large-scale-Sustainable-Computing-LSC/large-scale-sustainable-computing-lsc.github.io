@@ -1,35 +1,78 @@
 {{ define "main" }}
-{{/* Publications come from data/publications.yaml: grouped by year (newest first), then by category. */}}
+{{/* Publications come from data/publications.yaml: grouped by year (newest first), in file order within a year.
+     The type and year filters need JavaScript; without it they stay hidden and the full list is shown. */}}
 {{ $pubs := site.Data.publications }}
-{{ $cats := slice
-  (slice "journal" "Journal articles")
-  (slice "conference" "Conference papers")
-  (slice "workshop" "Workshop papers")
-  (slice "chapter" "Book chapters")
-  (slice "preprint" "Preprints") }}
+{{ $years := sort (uniq (apply $pubs "index" "." "year")) "value" "desc" }}
+{{ $types := slice
+  (slice "journal" "Journal")
+  (slice "conference" "Conference")
+  (slice "workshop" "Workshop")
+  (slice "preprint" "Preprint")
+  (slice "chapter" "Book chapter") }}
 <div class="page wrap">
   <header class="page-head">
     <h1>{{ .Title }}</h1>
     {{ with .Content }}<div class="prose page-intro">{{ . }}</div>{{ end }}
-    {{ with .OutputFormats.Get "bibtex" }}<p class="page-stats"><a href="{{ .RelPermalink }}" download>Download all as BibTeX</a></p>{{ end }}
   </header>
-  {{ range (sort (uniq (apply $pubs "index" "." "year")) "value" "desc") }}
-    {{ $year := . }}
-    {{ $inYear := where $pubs "year" $year }}
-    <section class="year-group">
-      <h2 class="year">{{ $year }}</h2>
-      <div>
-        {{ range $cats }}
-          {{ $c := . }}
-          {{ with where $inYear "type" (index $c 0) }}
-          <h3 class="pub-cat">{{ index $c 1 }}</h3>
-          <ul class="pubs">
-            {{ range . }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
-          </ul>
-          {{ end }}
-        {{ end }}
-      </div>
+  <div class="pub-filters" id="pub-filters" hidden>
+    <div class="pub-types" role="group" aria-label="Filter by type">
+      <button type="button" data-type="" aria-pressed="true">All</button>
+      {{ range $types }}{{ if where $pubs "type" (index . 0) }}
+      <button type="button" data-type="{{ index . 0 }}" aria-pressed="false">{{ index . 1 }}</button>
+      {{ end }}{{ end }}
+    </div>
+    <label>Year
+      <select>
+        <option value="">All years</option>
+        {{ range $years }}<option>{{ . }}</option>{{ end }}
+      </select>
+    </label>
+  </div>
+  {{ range $years }}
+    <section class="year-group" data-year="{{ . }}">
+      <h2 class="year">{{ . }}</h2>
+      <ul class="pubs">
+        {{ range where $pubs "year" . }}{{ partial "pub.html" (dict "p" .) }}{{ end }}
+      </ul>
     </section>
   {{ end }}
+  <p class="pub-none" id="pub-none" role="status" hidden>No publications match these filters.</p>
 </div>
+<script>
+(function () {
+  var bar = document.getElementById("pub-filters");
+  var none = document.getElementById("pub-none");
+  var buttons = bar.querySelectorAll("button");
+  var select = bar.querySelector("select");
+  var groups = document.querySelectorAll(".year-group");
+  var type = "";
+
+  function update() {
+    var total = 0;
+    groups.forEach(function (group) {
+      var shown = 0;
+      var yearOk = !select.value || group.dataset.year === select.value;
+      group.querySelectorAll(".pub").forEach(function (pub) {
+        var ok = yearOk && (!type || pub.dataset.type === type);
+        pub.hidden = !ok;
+        if (ok) shown++;
+      });
+      group.hidden = !shown;
+      total += shown;
+    });
+    none.hidden = total > 0;
+  }
+
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      type = button.dataset.type;
+      buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === button)); });
+      update();
+    });
+  });
+  select.addEventListener("change", update);
+  bar.hidden = false;
+  update();
+})();
+</script>
 {{ end }}

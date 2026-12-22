@@ -10,7 +10,7 @@
   {{ $page := . }}
 
   {{ if not .Params.photos }}
-    <p class="empty-note">Photos from lab events, visits and conferences will appear here soon.</p>
+    <p class="empty-note">TBA</p>
   {{ else }}
     {{ $years := slice }}
     {{ range .Params.photos }}{{ $y := substr (string .date) 0 4 }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}

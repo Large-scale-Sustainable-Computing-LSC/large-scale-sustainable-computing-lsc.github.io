@@ -4,12 +4,34 @@
 #   id       short unique key; research pages list papers by id under `papers:`
 #   type     conference | journal | workshop | chapter | preprint
 #   title, authors (list, in order), venue, year
-#   optional: url (paper page), pdf, doi (without https://doi.org/), code, award
+#   optional: url (paper page), pdf, doi (without https://doi.org/), code, award, note (e.g. "accepted")
 #
-# Authors who are lab members are highlighted automatically when their name
-# matches a People page title or one of its `pubNames`.
+# The list shows a short venue: the acronym in brackets for conferences and
+# workshops, e.g. "(CCGrid)", and the journal name up to the bracket for journals.
+# The full venue is used in the BibTeX entry. Add `full_venue: true` to a paper to
+# show its full venue in the list too.
+
+# ---------------------------------------------------------------- 2027
+- id: dysco-percom27
+  type: conference
+  title: "DySCo: Dynamic Sharding for Collaborative Edge-Cloud LLM Inference with Depth-Synchronized Batching"
+  authors: ["Jingpo Xu", "Paul Joe Maliakel", "Ivona Brandic", "Shashikant Ilager"]
+  venue: "25th IEEE International Conference on Pervasive Computing and Communications (PerCom), Goa, India"
+  full_venue: true
+  year: 2027
+  url: "https://arxiv.org/abs/2610.08268"
+  code: "https://github.com/Large-scale-Sustainable-Computing-LSC/dysco-artifact"
+  note: "accepted"
 
 # ---------------------------------------------------------------- 2026
+- id: ci-source-2026
+  type: preprint
+  title: "Investigating the Impact of CI-Source Sensitivity in Carbon-Aware Resource Management Systems"
+  authors: ["Gonçalo Ferreira", "Jaime Iglesias Blanco", "María Castrillo", "Álvaro López García", "Li Wu", "Shashikant Ilager"]
+  venue: "arXiv preprint arXiv:2611.20830"
+  year: 2026
+  url: "https://arxiv.org/abs/2611.20830"
+
 - id: arkv-ccgrid26
   type: conference
   title: "ARKV: Adaptive and Resource-Efficient KV Cache Management under Limited Memory Budget for Long-Context Inference in LLMs"

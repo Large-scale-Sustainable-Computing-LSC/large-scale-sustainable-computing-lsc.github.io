@@ -1,20 +1,21 @@
-{{/* One publication from data/publications.yaml. Call with: partial "pub.html" (dict "p" $pub) */}}
+{{/* One publication as a single run-in citation. Call with: partial "pub.html" (dict "p" $pub) */}}
 {{ $p := .p }}
-{{ $members := partialCached "member-names.html" . "members" }}
-{{ $isArxiv := false }}
-{{ with $p.doi }}{{ if strings.Contains . "arXiv" }}{{ $isArxiv = true }}{{ end }}{{ end }}
-<li class="pub" id="{{ $p.id }}">
-  <p class="pub-title">{{ $p.title }}</p>
-  <p class="pub-authors">{{ range $i, $a := $p.authors }}{{ if $i }}, {{ end }}{{ if in $members $a }}<strong>{{ $a }}</strong>{{ else }}{{ $a }}{{ end }}{{ end }}</p>
-  <p class="pub-venue"><em>{{ $p.venue }}</em>, {{ $p.year }}{{ with $p.award }} <span class="pub-award">{{ . }}</span>{{ end }}</p>
-  <div class="pub-links">
-    {{ with $p.pdf }}<a href="{{ . }}">PDF</a>{{ end }}
-    {{/* Publisher: the DOI if there is one, otherwise a non-arXiv URL */}}
-    {{ if and $p.doi (not $isArxiv) }}<a href="https://doi.org/{{ $p.doi }}">Publisher</a>
-    {{ else if and $p.url (not (strings.Contains $p.url "arxiv.org")) }}<a href="{{ $p.url }}">Publisher</a>{{ end }}
-    {{ if and $p.url (strings.Contains $p.url "arxiv.org") }}<a href="{{ $p.url }}">arXiv</a>
-    {{ else if $isArxiv }}<a href="https://doi.org/{{ $p.doi }}">arXiv</a>{{ end }}
-    {{ with $p.code }}<a href="{{ . }}">Code</a>{{ end }}
-    <details class="pub-bib"><summary>BibTeX</summary><pre>{{ partial "bibtex.html" $p }}</pre></details>
-  </div>
+{{/* Title link: the DOI if there is one, otherwise the paper page */}}
+{{ $link := $p.url }}
+{{ with $p.doi }}{{ $link = printf "https://doi.org/%s" . }}{{ end }}
+{{/* Short venue: acronym for conferences and workshops, plain name for journals */}}
+{{ $venue := replace $p.venue "arXiv preprint " "" }}
+{{ if $p.full_venue }}
+  {{/* keep the full venue */}}
+{{ else if in (slice "conference" "workshop") $p.type }}
+  {{ with findRESubmatch `\(([^)]+)\)` $p.venue 1 }}{{ $venue = index (index . 0) 1 }}{{ end }}
+{{ else if eq $p.type "journal" }}
+  {{ $venue = replaceRE `\s*\(.*$` "" $p.venue }}
+{{ end }}
+<li class="pub" id="{{ $p.id }}" data-type="{{ $p.type }}">
+  {{ delimit $p.authors ", " }}. {{ if $link }}<a class="pub-title" href="{{ $link }}">{{ $p.title }}</a>{{ else }}<span class="pub-title">{{ $p.title }}</span>{{ end }}. <em>{{ $venue }}</em>, {{ $p.year }}{{ with $p.note }} ({{ . }}){{ end }}.
+  {{ with $p.award }}<span class="pub-award">{{ . }}.</span>{{ end }}
+  {{ with $p.pdf }}<a class="pub-link" href="{{ . }}">PDF</a>{{ end }}
+  {{ with $p.code }}<a class="pub-link" href="{{ . }}">Code</a>{{ end }}
+  <details class="pub-bib"><summary class="pub-link">BibTeX</summary><pre>{{ partial "bibtex.html" $p }}</pre></details>
 </li>

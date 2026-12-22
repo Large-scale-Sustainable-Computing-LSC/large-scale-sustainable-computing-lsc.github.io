@@ -20,6 +20,7 @@
             <span class="person-name">{{ .Title }}</span>
           </a>
           <span class="person-role">{{ .Params.role }}</span>
+          {{ with .Params.cosupervisor }}<span class="person-cosup">Co-supervised with {{ . }}</span>{{ end }}
           {{ with .Params.topic }}<span class="person-topic">{{ . }}</span>{{ end }}
           {{ with .Params.years }}<span class="person-years">{{ . }}</span>{{ end }}
         </li>
@@ -27,6 +28,16 @@
       </ul>
     </section>
     {{ end }}
+  {{ end }}
+  {{/* UvA students in data/theses.yaml, names only */}}
+  {{ with where site.Data.theses "institution" "UvA" }}
+  <section class="people-group">
+    <h2>Master and bachelor student alumni</h2>
+    <ul class="people-names">
+      {{ range . }}<li>{{ .student }}</li>
+      {{ end }}
+    </ul>
+  </section>
   {{ end }}
 </div>
 {{ end }}

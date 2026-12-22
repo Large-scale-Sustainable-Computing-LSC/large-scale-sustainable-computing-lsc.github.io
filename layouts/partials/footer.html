@@ -5,9 +5,7 @@
       <p>{{ with site.Params.group }}<a href="{{ site.Params.groupURL }}">{{ . }}</a> group, {{ end }}<a href="{{ site.Params.affiliationURL }}">{{ site.Params.affiliation }}</a><br>{{ site.Params.address }}</p>
     </div>
     <ul class="footer-links">
-      <li><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></li>
       {{ with site.Params.github }}<li><a href="{{ . }}">GitHub</a></li>{{ end }}
-      {{ with site.Params.scholar }}<li><a href="{{ . }}">Google Scholar</a></li>{{ end }}
       <li><a href="{{ "contact/" | relURL }}">Contact</a></li>
     </ul>
     <p class="footer-small">© {{ now.Year }} {{ site.Params.shortName }}</p>

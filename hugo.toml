@@ -11,11 +11,9 @@ disableKinds = ["taxonomy", "term"]
   tagline = "We build and measure computing systems that do more work with less energy, from edge devices to AI data centres."
   affiliation = "Informatics Institute, University of Amsterdam"
   affiliationURL = "https://ivi.uva.nl/"
-  email = "s.s.ilager@uva.nl"         # switch to a lab address (e.g. info@lsclab.org) once mail is set up
   address = "Lab42, Science Park 900, 1098 XH Amsterdam"
   group = "Multiscale Networked Systems"
   groupURL = "https://mns-research.nl/"
-  scholar = "https://scholar.google.com/citations?user=qBnfuW4AAAAJ&hl=en"
   github = "https://github.com/Large-scale-Sustainable-Computing-LSC"
 
 [mediaTypes."text/x-bibtex"]
