@@ -1,6 +1,5 @@
 ---
 title: "Gallery"
-subtitle: "Lab life: events, visits, conferences and celebrations"
 build:
   publishResources: false   # publish only the resized versions, not the original photos
 # Add photos to this folder (content/gallery/), then list them below, newest first.
