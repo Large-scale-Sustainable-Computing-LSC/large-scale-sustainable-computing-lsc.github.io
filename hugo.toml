@@ -8,7 +8,7 @@ disableKinds = ["taxonomy", "term"]
 
 [params]
   shortName = "LSC Lab"
-  tagline = "We build and measure computing systems that do more work with less energy, from edge devices to AI data centres."
+  tagline = "We do research on distributed systems. Our goal is to make large-scale computing sustainable and resilient, from edge devices to AI data centres."
   affiliation = "Informatics Institute, University of Amsterdam"
   affiliationURL = "https://ivi.uva.nl/"
   address = "Lab42, Science Park 900, 1098 XH Amsterdam"
