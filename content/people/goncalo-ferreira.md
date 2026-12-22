@@ -7,7 +7,7 @@ topic: "Hardware–software co-design for energy-efficient and sustainable AI sy
 years: "2026–present"
 pubNames: ["Gonçalo Ferreira", "Gonçalo T. Ferreira", "Gonçalo Teixeira de Pinho Ferreira"]
 weight: 10
-photo: ""
+photo: "/images/people/goncalo-ferreira.jpg"
 links:
   - name: "GitHub"
     url: "https://github.com/g-uva"
