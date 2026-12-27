@@ -24,6 +24,14 @@
   note: "accepted"
 
 # ---------------------------------------------------------------- 2026
+- id: gpu-power-superres-2026
+  type: preprint
+  title: "Software-Defined Temporal Super-Resolution of GPU Power Sensing for LLM Inference"
+  authors: ["Anastasios Sidiropoulos", "Gonçalo Ferreira", "Sangeeth Kochanthara", "Bram Veenboer", "Shashikant Ilager"]
+  venue: "arXiv preprint arXiv:2612.38030"
+  year: 2026
+  url: "https://arxiv.org/abs/2612.38030"
+
 - id: ci-source-2026
   type: preprint
   title: "Investigating the Impact of CI-Source Sensitivity in Carbon-Aware Resource Management Systems"

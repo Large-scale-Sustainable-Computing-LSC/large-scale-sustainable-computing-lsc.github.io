@@ -1,4 +1,4 @@
 ---
 title: "Large-Scale Sustainable Computing"
 ---
-Digital infrastructure already accounts for an estimated 3–4% of global greenhouse-gas emissions, and AI is accelerating that growth. We design, measure and optimise large distributed systems, from edge devices to cloud data centres and GPU clusters, so that they stay fast while using less energy and emitting less carbon.
+We work on large-scale distributed and data-intensive AI systems, from edge devices to cloud data centres and GPU clusters. Our focus is sustainable computing, where energy and environmental footprint are first-class design goals alongside performance, cost and reliability. We use observability and workload characterisation to understand where the energy goes, then design and develop algorithms and systems software to optimise its use across the computing stack.

@@ -32,7 +32,7 @@
   {{/* UvA students in data/theses.yaml, names only */}}
   {{ with where site.Data.theses "institution" "UvA" }}
   <section class="people-group">
-    <h2>Master and bachelor student alumni</h2>
+    <h2>Master and bachelor student alumni (from UvA)</h2>
     <ul class="people-names">
       {{ range . }}<li>{{ .student }}</li>
       {{ end }}
