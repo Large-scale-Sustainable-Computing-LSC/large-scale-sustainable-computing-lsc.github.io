@@ -1,20 +1,20 @@
 /* LSC Lab site styles.
-   Colours and fonts live in the :root tokens below; the logo files in brand/
-   use the same palette (see brand/README.md). */
+   Colours and fonts live in the :root tokens below; the logo files in
+   static/lsc-logo/ use the same palette. */
 :root {
   --paper: #ffffff;        /* white page */
   --paper-2: #f4f5f4;      /* neutral grey band */
-  --ink: #17211b;          /* near-black with a green cast */
-  --ink-soft: #56635a;
+  --ink: #0f1712;          /* near-black with a green cast (logo) */
+  --ink-soft: #46524a;     /* logo subtitle */
   --rule: #e3e6e3;
-  --accent: #2e7d3e;       /* leaf green (logo, dark half) */
-  --accent-2: #7cc47e;     /* leaf green (logo, light half) */
-  --link: #276a35;
+  --accent: #1f7a43;       /* leaf green (logo) */
+  --accent-2: #7ccb8f;     /* light leaf green (logo on dark) */
+  --link: #1f7a43;
   --red: #bc0031;          /* UvA red: the one accent, used sparingly */
-  --deep: #12291b;         /* dark band (Work with us) */
-  --initials-bg: #e6f1e4;  /* avatar when there is no photo */
+  --deep: #0f1712;         /* dark band (Work with us) */
+  --initials-bg: #e4f1e8;  /* avatar when there is no photo */
 
-  --avatar: #bcd9b9;       /* behind photos while they load */
+  --avatar: #b9dac3;       /* behind photos while they load */
 
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --serif: "Source Serif 4", Georgia, serif;
@@ -30,9 +30,9 @@
     --ink: #e8ede7;
     --ink-soft: #a7b3aa;
     --rule: #26342b;
-    --accent: #6cc070;
-    --accent-2: #9ad99a;
-    --link: #9ad99a;
+    --accent: #7ccb8f;
+    --accent-2: #7ccb8f;
+    --link: #7ccb8f;
     --red: #ef4a6a;
     --deep: #0a110d;
     --initials-bg: #1c2e21;
@@ -78,10 +78,9 @@ h1, h2, h3 { font-family: var(--sans); line-height: 1.15; margin: 0; font-weight
 .nav a[aria-current="page"] { color: var(--ink); border-bottom-color: var(--accent); }
 
 /* Logo colours (the inline mark in the header) */
-.lm-l { fill: var(--accent-2); }
-.lm-d { fill: var(--accent); }
-.lm-s { stroke: var(--accent); }
-.lm-r { fill: var(--red); }
+.lm-n { fill: var(--ink); }
+.lm-l { fill: var(--accent); }
+@media (prefers-color-scheme: dark) { .lm-n { fill: #ffffff; } }
 
 /* Hero */
 .hero { padding: clamp(48px, 8vw, 104px) 0 clamp(40px, 6vw, 80px); }
